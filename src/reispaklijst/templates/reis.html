@@ -1,33 +1,34 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="dossier-page" id="dossier-workspace" data-trip-dossier='{{ initial_state | tojson }}'>
-  <div class="dossier-top-band">
+  <div class="dossier-navy-hero">
     <div class="container dossier-container">
       <div class="dossier-top-bar no-print">
         <a id="btn-edit-route" class="back-map-link" href="{{ edit_route_url }}">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           <span>Route wijzigen op kaart</span>
         </a>
         <div class="dossier-header-actions">
-          <button type="button" id="btn-toggle-options" class="btn-outline btn-sm" aria-expanded="false" aria-controls="trip-options-drawer">
+          <button type="button" id="btn-toggle-options" class="btn-navy-ghost btn-sm" aria-expanded="false" aria-controls="trip-options-drawer">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
             <span>Pas reis aan</span>
           </button>
-          <button type="button" id="btn-share" class="btn-outline btn-sm">Deel link</button>
-          <button type="button" id="btn-print-list" class="btn-primary btn-sm">Print / PDF</button>
+          <button type="button" id="btn-share" class="btn-navy-ghost btn-sm">Deel link</button>
+          <button type="button" id="btn-print-list" class="btn-signal btn-sm">Print / PDF</button>
         </div>
       </div>
 
       <div class="dossier-hero-split">
         <div class="dossier-hero-main">
-          <p class="dossier-kicker" id="sheet-trip-sub">
+          <p class="band-kicker" id="sheet-trip-sub">
+            <span class="kicker-slash" aria-hidden="true">///</span>
             {{ dossier.summary.total_days }} dagen · {{ dossier.summary.country_count }} {{ 'land' if dossier.summary.country_count == 1 else 'landen' }}{% if dossier.summary.month_name %} · {{ dossier.summary.month_name }}{% endif %}{% if dossier.summary.handbagage %} · alleen handbagage{% endif %}
           </p>
           <h1 id="sheet-trip-title">{% for c in dossier.countries %}{{ c.name }}{% if not loop.last %} → {% endif %}{% endfor %}</h1>
 
-          <ol id="dossier-stops" class="route-stops route-stops-left no-print" aria-label="Dagen per land aanpassen">
+          <ol id="dossier-stops" class="route-stops route-stops-dark route-stops-left no-print" aria-label="Dagen per land aanpassen">
             {% for c in dossier.countries %}
-            <li class="stop-pill" data-code="{{ c.code }}">
+            <li class="stop-pill stop-pill-dark" data-code="{{ c.code }}">
               <span class="stop-num">{{ c.order }}</span>
               <span class="stop-name">{{ c.name }}</span>
               <span class="day-stepper">
@@ -95,7 +96,7 @@
         </div>
       </div>
 
-      <!-- 4-COLUMN RULED DIAGNOSTIC LEDGER -->
+      <!-- 4-COLUMN COUPON DIAGNOSTIC LEDGER -->
       <div id="diagnostic-ledger" class="diagnostic-ledger" aria-label="Belangrijkste checks voor jouw reis">
         {% set visa_eta = dossier.countries | selectattr('visa_action', 'in', ['eta', 'evisa']) | list %}
         {% set visa_voa = dossier.countries | selectattr('visa_action', 'equalto', 'voa') | list %}
@@ -132,7 +133,7 @@
           </span>
         </div>
 
-        <div class="diag-cell tone-{% if dossier.summary.non_eu_count == 0 %}good{% elif dossier.summary.eu_count > 0 %}warn{% else %}neutral{% endif %}">
+        <div class="diag-cell tone-{% if dossier.summary.non_eu_count == 0 %}good{% elif dossier.summary.eu_count > 0 %}warn{% else %}brand{% endif %}">
           <span class="diag-kicker">Mobiel internet</span>
           <strong class="diag-val">
             {% if dossier.summary.non_eu_count == 0 %}EU-roaming inbegrepen
@@ -156,195 +157,197 @@
     </div>
   </div>
 
-  <!-- MAIN WORKSPACE TABS + CONTENT -->
-  <div class="container dossier-container dossier-body">
-    <div class="dossier-tabs-wrap no-print">
-      <div class="summary-tabs" role="tablist" aria-label="Onderdelen van jouw reis">
-        {% set ns = namespace(total_items=0) %}
-        {% for cat in dossier.categories %}{% set ns.total_items = ns.total_items + (cat["items"] | length) %}{% endfor %}
-        <button type="button" class="tab-btn is-active" data-tab="paklijst" role="tab" aria-selected="true">Paklijst <span class="tab-badge" id="badge-pack">0/{{ ns.total_items }}</span></button>
-        <button type="button" class="tab-btn" data-tab="landen" role="tab" aria-selected="false">Tips per land <span class="tab-badge" id="badge-countries">{{ dossier.summary.country_count }}</span></button>
-        <button type="button" class="tab-btn" data-tab="esim" role="tab" aria-selected="false">eSIM-advies <span class="tab-badge" id="badge-esim"{% if not esim_advice.separate_total_label and esim_advice.non_eu_stops | length > 0 %} hidden{% endif %}>{% if esim_advice.non_eu_stops | length == 0 %}EU{% elif esim_advice.separate_total_label %}vanaf {{ esim_advice.separate_total_label }}{% endif %}</span></button>
-        <button type="button" class="tab-btn" data-tab="tijdlijn" role="tab" aria-selected="false">Vóór vertrek</button>
-      </div>
-      <div class="sheet-progress-strip">
-        <div id="pack-progress-bar" class="progress-fill"></div>
-      </div>
-    </div>
-
-    <!-- TAB 1: PAKLIJST -->
-    <div class="tab-panel is-active" data-panel="paklijst" role="tabpanel">
-      <div class="pack-toolbar no-print">
-        <div class="pack-progress-text">
-          <strong id="pack-progress-label">0 van {{ ns.total_items }} ingepakt</strong>
-          <span id="pack-progress-pct" class="pack-pct-pill">0%</span>
+  <!-- MAIN WORKSPACE TABS + CONTENT ON WARM PAPER STOCK -->
+  <div class="dossier-workspace-band">
+    <div class="container dossier-container dossier-body">
+      <div class="dossier-tabs-wrap no-print">
+        <div class="summary-tabs" role="tablist" aria-label="Onderdelen van jouw reis">
+          {% set ns = namespace(total_items=0) %}
+          {% for cat in dossier.categories %}{% set ns.total_items = ns.total_items + (cat["items"] | length) %}{% endfor %}
+          <button type="button" class="tab-btn is-active" data-tab="paklijst" role="tab" aria-selected="true">Paklijst <span class="tab-badge" id="badge-pack">0/{{ ns.total_items }}</span></button>
+          <button type="button" class="tab-btn" data-tab="landen" role="tab" aria-selected="false">Tips per land <span class="tab-badge" id="badge-countries">{{ dossier.summary.country_count }}</span></button>
+          <button type="button" class="tab-btn" data-tab="esim" role="tab" aria-selected="false">eSIM-advies <span class="tab-badge" id="badge-esim"{% if not esim_advice.separate_total_label and esim_advice.non_eu_stops | length > 0 %} hidden{% endif %}>{% if esim_advice.non_eu_stops | length == 0 %}EU{% elif esim_advice.separate_total_label %}vanaf {{ esim_advice.separate_total_label }}{% endif %}</span></button>
+          <button type="button" class="tab-btn" data-tab="tijdlijn" role="tab" aria-selected="false">Vóór vertrek</button>
         </div>
-        <div class="pack-toolbar-right">
-          <div class="filter-pills" role="group" aria-label="Filter paklijst">
-            <button type="button" class="filter-pill is-active" data-pack-filter="all">Alles</button>
-            <button type="button" class="filter-pill" data-pack-filter="todo">Nog inpakken</button>
-            <button type="button" class="filter-pill" data-pack-filter="done">Ingepakt</button>
+        <div class="sheet-progress-strip">
+          <div id="pack-progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- TAB 1: PAKLIJST -->
+      <div class="tab-panel is-active" data-panel="paklijst" role="tabpanel">
+        <div class="pack-toolbar no-print">
+          <div class="pack-progress-text">
+            <strong id="pack-progress-label">0 van {{ ns.total_items }} ingepakt</strong>
+            <span id="pack-progress-pct" class="pack-pct-pill">0%</span>
           </div>
-          <button type="button" id="btn-copy-list" class="btn-ghost btn-sm">Kopieer tekst</button>
-        </div>
-      </div>
-
-      <div id="packing-grid" class="packing-grid">
-        {% for cat in dossier.categories %}
-        <div class="pack-category">
-          <div class="pack-category-head">
-            <h2 class="pack-cat-title">{{ cat.title }}</h2>
-            <span class="cat-count">0/{{ cat["items"] | length }}</span>
-          </div>
-          <ul class="pack-list">
-            {% for it in cat["items"] %}
-            <li class="pack-item">
-              <label>
-                <input type="checkbox" data-item-id="{{ it.id }}">
-                <span class="pack-item-body">
-                  <span class="pack-item-label">{{ it.label }}</span>
-                  {% if it.note %}<small class="pack-item-note">{{ it.note }}</small>{% endif %}
-                  {% if it.reason %}<span class="reason-tag">{{ it.reason }}</span>{% endif %}
-                </span>
-              </label>
-            </li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endfor %}
-      </div>
-
-      <form id="custom-item-form" class="custom-item-form no-print">
-        <label class="sr-only" for="custom-item-input">Eigen item toevoegen</label>
-        <input id="custom-item-input" type="text" placeholder="+ Eigen item toevoegen (bijv. camera, lenzenvloeistof, duikbril)" maxlength="90">
-        <button type="submit" class="btn-outline btn-sm">Toevoegen</button>
-      </form>
-    </div>
-
-    <!-- TAB 2: TIPS PER LAND -->
-    <div class="tab-panel" data-panel="landen" role="tabpanel" hidden>
-      <div id="countries-dossier" class="countries-dossier">
-        {% for c in dossier.countries %}
-        <article class="country-dossier-block">
-          <div class="country-dossier-head">
-            <div class="country-dossier-title">
-              <span class="stop-num">{{ c.order }}</span>
-              <h2><a href="{{ c.page_url }}">{{ c.name }}</a></h2>
-              <span class="days-pill">{{ c.days }} dagen</span>
+          <div class="pack-toolbar-right">
+            <div class="filter-pills" role="group" aria-label="Filter paklijst">
+              <button type="button" class="filter-pill is-active" data-pack-filter="all">Alles</button>
+              <button type="button" class="filter-pill" data-pack-filter="todo">Nog inpakken</button>
+              <button type="button" class="filter-pill" data-pack-filter="done">Ingepakt</button>
             </div>
-            {% if c.has_map %}
-            <img class="dossier-sil" src="/static/maps/{{ c.code | lower }}.svg" alt="" width="54" height="38" loading="lazy">
-            {% endif %}
+            <button type="button" id="btn-copy-list" class="btn-outline btn-sm">Kopieer tekst</button>
           </div>
-          <div class="mini-facts-grid">
-            <div><span>Stopcontact</span><strong>{{ c.plugs_label }} ({{ c.voltage }})</strong></div>
-            <div><span>Kraanwater</span><strong>{% if c.water == 'drinkbaar' %}Drinkbaar{% elif c.water == 'voorzichtig' %}Wisselend{% else %}Niet drinkbaar{% endif %}</strong></div>
-            <div><span>Valuta</span><strong>{{ c.currency_code }} ({{ c.currency_name }})</strong></div>
-            <div><span>Beste reistijd</span><strong>{{ c.best_months_label }}</strong></div>
-          </div>
-          <p class="dossier-visa"><strong>Visum &amp; paspoort:</strong> {{ c.visa }}</p>
-          <ul class="tips-list">
-            {% for tip in c.tips %}
-            <li>{{ tip }}</li>
-            {% endfor %}
-          </ul>
-          <div class="dossier-card-foot">
-            <a href="{{ c.page_url }}">Volledige landengids {{ c.name }} →</a>
-            <a href="{{ c.esim_url }}" target="_blank" rel="noopener">eSIMs voor {{ c.name }} ↗</a>
-          </div>
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-
-    <!-- TAB 3: ESIM ADVIES -->
-    <div class="tab-panel" data-panel="esim" role="tabpanel" hidden>
-      <div class="esim-header-bar">
-        <div>
-          <h2>eSIM-advies voor jouw reis</h2>
-          <p class="muted">Actuele vergelijking via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a>, afgestemd op je landen en reisduur.</p>
         </div>
-        <div class="usage-picker" role="group" aria-label="Dataverbruik kiezen">
-          <button type="button" class="filter-pill{% if initial_state.usage == 'licht' %} is-active{% endif %}" data-usage="licht">Licht</button>
-          <button type="button" class="filter-pill{% if initial_state.usage == 'normaal' %} is-active{% endif %}" data-usage="normaal">Normaal</button>
-          <button type="button" class="filter-pill{% if initial_state.usage == 'zwaar' %} is-active{% endif %}" data-usage="zwaar">Zwaar</button>
-          <button type="button" class="filter-pill{% if initial_state.usage == 'onbeperkt' %} is-active{% endif %}" data-usage="onbeperkt">Onbeperkt</button>
-        </div>
-      </div>
 
-      <div id="esim-container" class="esim-container">
-        {% if esim_advice.multi_bundles %}
-        <div class="bundle-highlight">
-          <strong>Slimme optie: één regionale bundel voor meerdere landen op je route</strong>
-          <div class="bundle-list">
-            {% for b in esim_advice.multi_bundles %}
-            <div class="bundle-row">
-              <div>
-                <strong>{{ b.provider_name }} — {{ b.bundle_name }}</strong>
-                <span>Dekt {{ b.covered_names | join(', ') }} ({{ b.bundle_total_countries }} landen totaal) · {{ b.data_label }} · {{ b.days_label }}</span>
-              </div>
-              <a class="esim-price-pill" href="{{ b.url }}" target="_blank" rel="noopener">{{ b.price_label }}</a>
+        <div id="packing-grid" class="packing-grid">
+          {% for cat in dossier.categories %}
+          <div class="pack-category">
+            <div class="pack-category-head">
+              <h2 class="pack-cat-title">{{ cat.title }}</h2>
+              <span class="cat-count">0/{{ cat["items"] | length }}</span>
             </div>
-            {% endfor %}
-          </div>
-        </div>
-        {% endif %}
-
-        <div class="esim-stops-grid">
-          {% for c in esim_advice.eu_stops %}
-          <div class="esim-stop-block">
-            <h3>{{ c.name }} <span class="days-pill">{{ c.days }}d</span></h3>
-            <div class="esim-eu-box">
-              <strong>Geen eSIM nodig — EU-roaming actief</strong>
-              <p>Met je Nederlandse bundel internet je hier zonder extra kosten. Check bij lange reizen alleen de fair-use limiet van je provider.</p>
-            </div>
-          </div>
-          {% endfor %}
-
-          {% for c in esim_advice.non_eu_stops %}
-          <div class="esim-stop-block">
-            <h3>{{ c.name }} <span class="days-pill">{{ c.days }}d · advies {{ c.recommended_label }}</span></h3>
-            {% if c.plans %}
-            <ul class="esim-mini-list">
-              {% for p in c.plans[:4] %}
-              <li>
-                <div>
-                  <strong>{{ p.provider_name }}{% if p.has_5g %} <small class="tag-5g">5G</small>{% endif %}</strong>
-                  <span>{{ p.data_label }} · {{ p.days_label }}{% if p.per_unit_label %} ({{ p.per_unit_label }}){% endif %}</span>
-                  {% if p.data_note %}<small class="plan-note">{{ p.data_note }}</small>{% endif %}
-                  <small class="plan-note">{{ p.vat_label }}{% if p.networks %} · {{ p.networks | join(', ') }}{% endif %}</small>
-                </div>
-                <a class="esim-price-pill" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.price_label }}</a>
+            <ul class="pack-list">
+              {% for it in cat["items"] %}
+              <li class="pack-item">
+                <label>
+                  <input type="checkbox" data-item-id="{{ it.id }}">
+                  <span class="pack-item-body">
+                    <span class="pack-item-label">{{ it.label }}</span>
+                    {% if it.note %}<small class="pack-item-note">{{ it.note }}</small>{% endif %}
+                    {% if it.reason %}<span class="reason-tag">{{ it.reason }}</span>{% endif %}
+                  </span>
+                </label>
               </li>
               {% endfor %}
             </ul>
-            {% else %}
-            <p class="muted">Bekijk actuele eSIM-bundels voor {{ c.name }} direct op esimreisvergelijker.nl.</p>
-            {% endif %}
-            <a class="section-more" href="{{ c.compare_url }}" target="_blank" rel="noopener">Alle {{ c.plan_count ~ ' ' if c.plan_count else '' }}eSIMs voor {{ c.name }} vergelijken ↗</a>
           </div>
           {% endfor %}
         </div>
 
-        {% if esim_advice.updated_at %}
-        <p class="micro-note">Live prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a> · bijgewerkt op {{ esim_advice.updated_at[:10] }}</p>
-        {% endif %}
+        <form id="custom-item-form" class="custom-item-form no-print">
+          <label class="sr-only" for="custom-item-input">Eigen item toevoegen</label>
+          <input id="custom-item-input" type="text" placeholder="+ Eigen item toevoegen (bijv. camera, lenzenvloeistof, duikbril)" maxlength="90">
+          <button type="submit" class="btn-primary btn-sm">Toevoegen</button>
+        </form>
       </div>
-    </div>
 
-    <!-- TAB 4: VOOR VERTREK -->
-    <div class="tab-panel" data-panel="tijdlijn" role="tabpanel" hidden>
-      <div id="timeline-container" class="timeline-grid">
-        {% for ph in dossier.timeline %}
-        <div class="timeline-col">
-          <h3>{{ ph.phase }}</h3>
-          <ul>
-            {% for t in ph.tasks %}
-            <li>{{ t }}</li>
-            {% endfor %}
-          </ul>
+      <!-- TAB 2: TIPS PER LAND -->
+      <div class="tab-panel" data-panel="landen" role="tabpanel" hidden>
+        <div id="countries-dossier" class="countries-dossier">
+          {% for c in dossier.countries %}
+          <article class="country-dossier-block">
+            <div class="country-dossier-head">
+              <div class="country-dossier-title">
+                <span class="stop-num">{{ c.order }}</span>
+                <h2><a href="{{ c.page_url }}">{{ c.name }}</a></h2>
+                <span class="days-pill">{{ c.days }} dagen</span>
+              </div>
+              {% if c.has_map %}
+              <img class="dossier-sil" src="/static/maps/{{ c.code | lower }}.svg" alt="" width="54" height="38" loading="lazy">
+              {% endif %}
+            </div>
+            <div class="mini-facts-grid">
+              <div><span>Stopcontact</span><strong>{{ c.plugs_label }} ({{ c.voltage }})</strong></div>
+              <div><span>Kraanwater</span><strong>{% if c.water == 'drinkbaar' %}Drinkbaar{% elif c.water == 'voorzichtig' %}Wisselend{% else %}Niet drinkbaar{% endif %}</strong></div>
+              <div><span>Valuta</span><strong>{{ c.currency_code }} ({{ c.currency_name }})</strong></div>
+              <div><span>Beste reistijd</span><strong>{{ c.best_months_label }}</strong></div>
+            </div>
+            <p class="dossier-visa"><strong>Visum &amp; paspoort:</strong> {{ c.visa }}</p>
+            <ul class="tips-list">
+              {% for tip in c.tips %}
+              <li>{{ tip }}</li>
+              {% endfor %}
+            </ul>
+            <div class="dossier-card-foot">
+              <a href="{{ c.page_url }}">Volledige landengids {{ c.name }} →</a>
+              <a href="{{ c.esim_url }}" target="_blank" rel="noopener">eSIMs voor {{ c.name }} ↗</a>
+            </div>
+          </article>
+          {% endfor %}
         </div>
-        {% endfor %}
+      </div>
+
+      <!-- TAB 3: ESIM ADVIES -->
+      <div class="tab-panel" data-panel="esim" role="tabpanel" hidden>
+        <div class="esim-header-bar">
+          <div>
+            <h2>eSIM-advies voor jouw reis</h2>
+            <p class="muted">Actuele vergelijking via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a>, afgestemd op je landen en reisduur.</p>
+          </div>
+          <div class="usage-picker" role="group" aria-label="Dataverbruik kiezen">
+            <button type="button" class="filter-pill{% if initial_state.usage == 'licht' %} is-active{% endif %}" data-usage="licht">Licht</button>
+            <button type="button" class="filter-pill{% if initial_state.usage == 'normaal' %} is-active{% endif %}" data-usage="normaal">Normaal</button>
+            <button type="button" class="filter-pill{% if initial_state.usage == 'zwaar' %} is-active{% endif %}" data-usage="zwaar">Zwaar</button>
+            <button type="button" class="filter-pill{% if initial_state.usage == 'onbeperkt' %} is-active{% endif %}" data-usage="onbeperkt">Onbeperkt</button>
+          </div>
+        </div>
+
+        <div id="esim-container" class="esim-container">
+          {% if esim_advice.multi_bundles %}
+          <div class="bundle-highlight">
+            <strong>Slimme optie: één regionale bundel voor meerdere landen op je route</strong>
+            <div class="bundle-list">
+              {% for b in esim_advice.multi_bundles %}
+              <div class="bundle-row">
+                <div>
+                  <strong>{{ b.provider_name }} — {{ b.bundle_name }}</strong>
+                  <span>Dekt {{ b.covered_names | join(', ') }} ({{ b.bundle_total_countries }} landen totaal) · {{ b.data_label }} · {{ b.days_label }}</span>
+                </div>
+                <a class="esim-price-pill" href="{{ b.url }}" target="_blank" rel="noopener">{{ b.price_label }}</a>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="esim-stops-grid">
+            {% for c in esim_advice.eu_stops %}
+            <div class="esim-stop-block">
+              <h3>{{ c.name }} <span class="days-pill">{{ c.days }}d</span></h3>
+              <div class="esim-eu-box">
+                <strong>Geen eSIM nodig — EU-roaming actief</strong>
+                <p>Met je Nederlandse bundel internet je hier zonder extra kosten. Check bij lange reizen alleen de fair-use limiet van je provider.</p>
+              </div>
+            </div>
+            {% endfor %}
+
+            {% for c in esim_advice.non_eu_stops %}
+            <div class="esim-stop-block">
+              <h3>{{ c.name }} <span class="days-pill">{{ c.days }}d · advies {{ c.recommended_label }}</span></h3>
+              {% if c.plans %}
+              <ul class="esim-mini-list">
+                {% for p in c.plans[:4] %}
+                <li>
+                  <div>
+                    <strong>{{ p.provider_name }}{% if p.has_5g %} <small class="tag-5g">5G</small>{% endif %}</strong>
+                    <span>{{ p.data_label }} · {{ p.days_label }}{% if p.per_unit_label %} ({{ p.per_unit_label }}){% endif %}</span>
+                    {% if p.data_note %}<small class="plan-note">{{ p.data_note }}</small>{% endif %}
+                    <small class="plan-note">{{ p.vat_label }}{% if p.networks %} · {{ p.networks | join(', ') }}{% endif %}</small>
+                  </div>
+                  <a class="esim-price-pill" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.price_label }}</a>
+                </li>
+                {% endfor %}
+              </ul>
+              {% else %}
+              <p class="muted">Bekijk actuele eSIM-bundels voor {{ c.name }} direct op esimreisvergelijker.nl.</p>
+              {% endif %}
+              <a class="section-more" href="{{ c.compare_url }}" target="_blank" rel="noopener">Alle {{ c.plan_count ~ ' ' if c.plan_count else '' }}eSIMs voor {{ c.name }} vergelijken ↗</a>
+            </div>
+            {% endfor %}
+          </div>
+
+          {% if esim_advice.updated_at %}
+          <p class="micro-note">Live prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a> · bijgewerkt op {{ esim_advice.updated_at[:10] }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- TAB 4: VOOR VERTREK -->
+      <div class="tab-panel" data-panel="tijdlijn" role="tabpanel" hidden>
+        <div id="timeline-container" class="timeline-grid">
+          {% for ph in dossier.timeline %}
+          <div class="timeline-col">
+            <h3>{{ ph.phase }}</h3>
+            <ul>
+              {% for t in ph.tasks %}
+              <li>{{ t }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
       </div>
     </div>
   </div>

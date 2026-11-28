@@ -58,7 +58,7 @@ def test_trip_dossier_page_and_home_register():
 
     home = client.get("/")
     assert home.status_code == 200
-    assert "Vertrekregister" in home.text
+    assert "VERTREKBORD" in home.text
     assert "Type A, B" in home.text
     assert "data-route-picker" in home.text
 

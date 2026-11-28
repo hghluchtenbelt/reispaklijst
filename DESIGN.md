@@ -1,26 +1,23 @@
 # Design System — Reispaklijst.nl
 
-## Visual Direction: Jet-Age Atlas & Departure Register
-The site adopts a calm, high-legibility travel wayfinding aesthetic derived directly from the **reispaklijst.nl** brand mark (folded royal-blue world map, white checkmark, orange departure paper plane, deep navy wordmark).
+## Visual World: Dutch Aviation Ticket Wallet & Midnight Cartographic Atlas
+A tactile, high-contrast travel identity built directly from the **reispaklijst.nl** folded-map and orange paper-plane brand mark — combining warm printed ticket cardstock, deep cockpit navy departure boards, perforated multi-country boarding-pass stubs, and a glowing midnight-ocean interactive world map.
 
-- **Opening experience (`/`):** Uncluttered, centered search + guiding interactive world map. Selecting countries reveals an ordered departure bar (`1 Thailand 9d`, `2 Cambodja 4d`, `3 Vietnam 8d`) with a primary action (**`Open mijn reisdossier →`**) that opens the dedicated `/reis` page rather than expanding content beneath the map.
-- **Dedicated trip workspace (`/reis`):** Server-side rendered immediately with a compact SVG route preview, 4-column hairline-ruled diagnostic ledger, underline tabs (`Paklijst`, `Tips per land`, `eSIM-advies`, `Vóór vertrek`), and a 2-column hairline-ruled checklist.
-- **Zero card grids:** Below-the-fold sections and SEO pages use 1px-ruled editorial registers (`Vertrekregister`), numbered itinerary ledgers (`Veelgekozen rondreizen`), and 2-column ruled style directories.
-
-## Brand Palette (`src/reispaklijst/static/style.css`)
-- **Canvas & Surfaces:** `#ffffff` (`--bg`), `#f7f9fc` (`--bg-paper`), `#eaf2fb` (`--bg-sea`)
-- **Ink:** `#0d1b36` (`--ink`, deep logo navy), `#384a68` (`--ink-2`), `#5b6d8a` (`--ink-3`)
-- **Rules:** `#dde5f0` (`--rule`), `#c0cfe2` (`--rule-strong`)
-- **Brand Royal Blue:** `#1849d6` (`--brand`), `#1239ad` (`--brand-hover`), `#eef4ff` (`--brand-soft`)
-- **Departure Orange Signal:** `#f06d14` (`--signal`, flight arcs & pins), `#b84805` (`--signal-ink`, WCAG AA text), `#fff4ec` (`--signal-soft`)
-- **Confirmation Green:** `#0d7a56` (`--good`, EU-roaming / safe tap water), `#ecf8f3` (`--good-soft`)
+## Committed 3-Surface Palette (`src/reispaklijst/static/style.css`)
+- **Warm Ticket Stock & Paper:** `#f2efe8` (`--stock`), `#e8e3d8` (`--stock-deep`), `#ffffff` (`--paper`), `#faf8f4` (`--paper-tint`)
+- **Deep Cockpit Navy & Midnight Atlas:** `#0c1a36` (`--navy`), `#13284d` (`--navy-mid`), `#0d2144` (`--atlas-sea`), `#e2e8f2` (`--atlas-land`)
+- **Royal / Sky Blue:** `#1849d6` (`--brand`), `#1c7ff5` (`--atlas-selected`), `#6cb4ff` (`--brand-sky`)
+- **Departure Orange Signal:** `#f06d14` (`--signal`), `#ff8c3a` (`--signal-on-dark`), `#b84805` (`--signal-ink`)
+- **Confirmation Emerald:** `#0c7b56` (`--good`), `#3ce3a6` (`--good-on-dark`)
 
 ## Typography
-- **Display & Headings:** `Overpass` (600, 700, 800) — highway/airport wayfinding family
-- **Body & Checklists:** `IBM Plex Sans` (400, 500, 600, 700)
-- **Tabular Codes & Metadata:** `IBM Plex Mono` (400, 500) for ISO codes, day counts, prices, and indices
+- **Display & Boarding Codes:** `Barlow Condensed` (600, 700, 800)
+- **Body & UI:** `Archivo` (400, 500, 600, 700)
+- **Departure Readouts & Metadata:** `Azeret Mono` (400, 500, 600)
 
-## Brand Assets
-- `src/reispaklijst/static/logo-header.png` — Transparent Retina navbar lockup (folded map + `reispaklijst.nl`)
-- `src/reispaklijst/static/logo-full.png` — Full transparent lockup with *"Klaar voor vertrek."* tagline (footer)
-- `src/reispaklijst/static/favicon.svg` — Simplified vector icon of the folded blue map, checkmark, and orange paper plane
+## Signature Components & Flow
+1. **Opening (`/`):** Crisp white header with transparent `logo-header.png`, warm cardstock hero, instant search, and a full-width Midnight Atlas with cartographic graticule lines, luminous royal-blue selected countries, and departure-orange flight arcs. Selecting countries reveals a deep-navy boarding bar with a vivid orange CTA navigating to `/reis`.
+2. **Departure Board (`Vertrekbord`):** Deep-navy split-flap inspired table displaying real plug, visa (NL), tap water, and EU-roaming/eSIM status per destination.
+3. **Boarding-Pass Stubs (`Klaarstaande rondreizen`):** Tactile tickets with perforated side notches, IATA-style country codes connected by dashed orange paper-plane flight paths, and direct links to `/reis`.
+4. **Baggage Tags (`Bagagelabels`):** Punched-eyelet travel-style tags linking to tailored packing checklists.
+5. **Dedicated Trip Wallet (`/reis`):** Deep-navy hero with SSR mini route map, 4-column coupon diagnostic strip, and warm-stock packing sheet, country dossiers, live `esimreisvergelijker.nl` eSIM advice, and pre-departure timeline.

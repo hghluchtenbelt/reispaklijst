@@ -17,10 +17,10 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
-  <meta name="theme-color" content="#1849d6">
+  <meta name="theme-color" content="#0c1a36">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Azeret+Mono:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset_url('style.css') }}">
   {% for schema in schemas or [] %}
   <script type="application/ld+json">{{ jsonld_script(schema) | safe }}</script>
@@ -48,12 +48,12 @@
     <div class="container footer-grid">
       <div class="footer-col footer-brand">
         <a class="footer-logo-link" href="/" aria-label="Reispaklijst.nl — Home">
-          <img class="footer-logo" src="{{ asset_url('logo-full.png') }}" alt="reispaklijst.nl — Klaar voor vertrek." width="176" height="46" loading="lazy">
+          <img class="footer-logo" src="{{ asset_url('logo-full.png') }}" alt="reispaklijst.nl — Klaar voor vertrek." width="184" height="48" loading="lazy">
         </a>
-        <p class="footer-note">Voer je reis in en krijg direct je persoonlijke paklijst, tips per land en actueel eSIM-advies — zonder account en zonder cookies.</p>
+        <p class="footer-note">Voer je bestemming in en krijg direct je persoonlijke paklijst, tips per land en actueel eSIM-advies — zonder account en zonder cookies.</p>
       </div>
       <div class="footer-col">
-        <h3>Bestemmingen</h3>
+        <h3>Populaire bestemmingen</h3>
         <ul>
           <li><a href="/paklijst/japan">Paklijst Japan</a></li>
           <li><a href="/paklijst/thailand">Paklijst Thailand</a></li>
@@ -74,7 +74,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>Kaartdata: Natural Earth · Live eSIM-vergelijking via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a></span>
+      <span>Kaartdata: Natural Earth · Live eSIM-prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a></span>
       <span>Je paklijst blijft lokaal in je browser</span>
     </div>
   </footer>

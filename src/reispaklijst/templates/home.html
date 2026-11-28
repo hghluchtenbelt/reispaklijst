@@ -3,47 +3,55 @@
 <section class="atlas-opening" id="kaart" data-route-picker='{{ initial_state | tojson }}'>
   <div class="container">
     <div class="opening-head">
+      <p class="opening-kicker">
+        <span class="kicker-slash" aria-hidden="true">///</span>
+        <span>IK GA OP REIS · PAKLIJST, TIPS &amp; ESIM</span>
+      </p>
       <h1>Waar ga je op reis?</h1>
-      <p class="opening-lead">Typ je bestemming of klik op de kaart voor je paklijst, landentips en eSIM-advies.</p>
+      <p class="opening-lead">Typ je bestemming of klik op de wereldkaart — wij zetten direct jouw hele reisdossier klaar.</p>
 
       <div class="picker-bar-wrap">
         <label class="sr-only" for="country-search">Zoek een land of bestemming</label>
         <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="country-search" type="search" autocomplete="off" placeholder="Bijv. Japan, Bali, Spanje, Zuid-Afrika…" aria-autocomplete="list" aria-controls="search-results">
           <button type="button" id="btn-search-go" class="search-go-btn">Toevoegen</button>
         </div>
         <div id="search-results" class="search-dropdown" role="listbox" hidden></div>
 
         <div id="quick-presets" class="quick-links" aria-label="Voorbeeldreizen">
-          <span class="quick-label">Voorbeeld:</span>
-          <button type="button" class="quick-text-btn" data-preset="JP:14" data-styles="stedentrip,wandelen">Japan (14d)</button>
-          <span class="quick-sep" aria-hidden="true">·</span>
-          <button type="button" class="quick-text-btn" data-preset="TH:9,KH:4,VN:8" data-styles="backpacken,strand">Thailand, Cambodja &amp; Vietnam (21d)</button>
-          <span class="quick-sep" aria-hidden="true">·</span>
-          <button type="button" class="quick-text-btn" data-preset="ES:7" data-styles="strand">Spanje (7d)</button>
+          <span class="quick-label">Probeer direct:</span>
+          <button type="button" class="quick-text-btn" data-preset="JP:14" data-styles="stedentrip,wandelen">Japan · 14d</button>
+          <button type="button" class="quick-text-btn" data-preset="TH:9,KH:4,VN:8" data-styles="backpacken,strand">Thailand, Cambodja &amp; Vietnam · 21d</button>
+          <button type="button" class="quick-text-btn" data-preset="ES:7" data-styles="strand">Spanje · 7d</button>
         </div>
       </div>
     </div>
 
-    <!-- DEPARTURE BAR (REVEALED ONLY ONCE >= 1 COUNTRY IS CHOSEN) -->
+    <!-- BOARDING-STYLE DEPARTURE BAR (APPEARS ONCE >= 1 COUNTRY IS CHOSEN) -->
     <div id="departure-bar" class="departure-bar" hidden>
       <div class="departure-stops-wrap">
         <ol id="route-stops" class="route-stops" aria-label="Geselecteerde landen in volgorde"></ol>
       </div>
       <div class="departure-actions">
         <button type="button" id="btn-clear-route" class="btn-text-quiet">Wis</button>
-        <a id="btn-open-dossier" class="btn-depart" href="/reis">
+        <a id="btn-open-dossier" class="btn-signal" href="/reis">
           <span id="btn-open-dossier-label">Open mijn reisdossier</span>
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>
 
-    <!-- SERENE GUIDING WORLD MAP -->
+    <!-- MIDNIGHT CARTOGRAPHIC ATLAS -->
     <div class="map-frame">
       <div class="atlas-stage">
         <svg id="world-svg" class="world-svg" viewBox="180 110 6040 2944" role="img" aria-label="Interactieve wereldkaart: klik op een land om het aan je reis toe te voegen">
+          <defs>
+            <pattern id="atlas-grid" width="320" height="320" patternUnits="userSpaceOnUse">
+              <path d="M 320 0 L 0 0 0 320" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4" vector-effect="non-scaling-stroke"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="6400" height="3200" fill="url(#atlas-grid)" pointer-events="none"/>
           <g id="map-other"></g>
           <g id="map-countries"></g>
           <g id="map-dots"></g>
@@ -65,19 +73,19 @@
   </div>
 </section>
 
-<!-- EDITORIAL DEPARTURE REGISTER (ZERO CARD GRIDS — REAL SCANNABLE TRAVEL FACTS) -->
-<section class="editorial-band no-print">
+<!-- BAND 2: DEEP NAVY SCHIPHOL-INSPIRED DEPARTURE BOARD -->
+<section class="board-band no-print">
   <div class="container editorial-container">
-    <div class="section-bar">
+    <div class="section-bar section-bar-dark">
       <div>
-        <h2>Vertrekregister</h2>
-        <p class="section-sub">Stopcontact, visumregels (NL-paspoort), kraanwater en mobiel internet in één oogopslag.</p>
+        <p class="band-kicker"><span class="kicker-slash" aria-hidden="true">///</span> VERTREKBORD · PRAKTISCHE CHECKS PER LAND</p>
+        <h2>Populaire bestemmingen</h2>
       </div>
-      <a href="/landen" class="section-more">Alle 236 landen →</a>
+      <a href="/landen" class="board-more-link">Alle 236 landen →</a>
     </div>
 
-    <div class="register-table" role="region" aria-label="Populaire bestemmingen met reisinformatie">
-      <div class="register-head" aria-hidden="true">
+    <div class="dep-board" role="region" aria-label="Vertrekbord met populaire bestemmingen">
+      <div class="dep-head" aria-hidden="true">
         <span>Bestemming</span>
         <span>Stopcontact</span>
         <span>Visum (NL)</span>
@@ -86,89 +94,110 @@
         <span></span>
       </div>
       {% for row in popular_rows %}
-      <a class="register-row" href="/paklijst/{{ row.country.slug }}">
-        <span class="reg-dest">
-          <span class="iso-code">{{ row.country.code }}</span>
+      <a class="dep-row" href="/paklijst/{{ row.country.slug }}">
+        <span class="dep-dest">
+          <span class="dep-code">{{ row.country.code }}</span>
           <strong>{{ row.country.name }}</strong>
         </span>
-        <span class="reg-cell" data-col="Stopcontact">
-          <span class="reg-main">{{ row.plugs_compact }}</span>
-          <small class="reg-note {% if row.profile.adapter_needed %}tone-warn{% elif not row.profile.partial_adapter %}tone-good{% endif %}">{{ row.plug_status }}</small>
+        <span class="dep-cell" data-col="Stopcontact">
+          <span class="dep-val">{{ row.plugs_compact }}</span>
+          <small class="dep-sub {% if row.profile.adapter_needed %}is-amber{% elif not row.profile.partial_adapter %}is-mint{% endif %}">{{ row.plug_status }}</small>
         </span>
-        <span class="reg-cell" data-col="Visum (NL)">
-          <span class="reg-main {% if row.profile.visa_action in ('eta', 'evisa', 'voa') %}tone-warn{% endif %}">{{ row.visa_short }}</span>
+        <span class="dep-cell" data-col="Visum (NL)">
+          <span class="dep-val {% if row.profile.visa_action in ('eta', 'evisa', 'voa') %}is-amber{% endif %}">{{ row.visa_short }}</span>
         </span>
-        <span class="reg-cell" data-col="Kraanwater">
-          <span class="reg-main {% if row.profile.water == 'drinkbaar' %}tone-good{% endif %}">{{ row.water_short }}</span>
+        <span class="dep-cell" data-col="Kraanwater">
+          <span class="dep-val {% if row.profile.water == 'drinkbaar' %}is-mint{% endif %}">{{ row.water_short }}</span>
         </span>
-        <span class="reg-cell" data-col="Mobiel internet">
+        <span class="dep-cell" data-col="Mobiel internet">
           {% if row.country.eu_roaming %}
-          <span class="reg-status tone-good">EU-roaming</span>
+          <span class="dep-pill dep-pill-eu">EU-ROAMING</span>
           {% else %}
-          <span class="reg-status tone-brand">eSIM buiten EU</span>
+          <span class="dep-pill dep-pill-esim">ESIM BUITEN EU</span>
           {% endif %}
         </span>
-        <span class="reg-arrow" aria-hidden="true">→</span>
+        <span class="dep-arrow" aria-hidden="true">→</span>
       </a>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- MULTI-COUNTRY ITINERARY LEDGER -->
-<section class="editorial-band editorial-band-tinted no-print">
+<!-- BAND 3: TACTILE BOARDING-PASS MULTI-COUNTRY ROUTES -->
+<section class="paper-band no-print">
   <div class="container editorial-container">
     <div class="section-bar">
       <div>
-        <h2>Veelgekozen rondreizen</h2>
-        <p class="section-sub">Open direct het complete reisdossier met gecombineerde paklijst en regionale eSIM-check.</p>
+        <p class="band-kicker band-kicker-light"><span class="kicker-slash" aria-hidden="true">///</span> INSTAPKAARTEN · MEERLANDENREIZEN</p>
+        <h2>Klaarstaande rondreizen</h2>
+        <p class="section-sub">Open direct het complete reisdossier met gecombineerde paklijst en regionale eSIM-vergelijking.</p>
       </div>
     </div>
 
-    <ol class="itinerary-ledger">
+    <div class="ticket-stack">
       {% for item in route_rows %}
-      <li class="itinerary-row">
-        <span class="itin-index" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
-        <div class="itin-body">
-          <a class="itin-title" href="{{ item.dossier_url }}">{{ item.route.title }}</a>
-          <div class="itin-legs">
+      <article class="ticket-stub">
+        <div class="ticket-main">
+          <div class="ticket-top-strip">
+            <span class="ticket-seq">{{ "%02d" | format(loop.index) }}</span>
+            <span class="ticket-title-label">{{ item.route.short_title | upper }}</span>
+            <span class="ticket-days-tag">{{ item.total_days }} DAGEN</span>
+          </div>
+
+          <div class="ticket-route-display">
             {% for st in item.stops %}
-            <span class="itin-leg">{{ st.name }} <em>{{ st.days }}d</em></span>{% if not loop.last %}<span class="itin-arrow" aria-hidden="true">→</span>{% endif %}
+            <div class="ticket-leg-node">
+              <span class="ticket-iata">{{ st.code }}</span>
+              <span class="ticket-city">{{ st.name }} · {{ st.days }}d</span>
+            </div>
+            {% if not loop.last %}
+            <div class="ticket-flight-line" aria-hidden="true">
+              <span class="flight-dash"></span>
+              <svg class="flight-plane" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              <span class="flight-dash"></span>
+            </div>
+            {% endif %}
             {% endfor %}
           </div>
-          <p class="itin-note">{{ item.route.highlights[0] }}</p>
+
+          <p class="ticket-highlight">{{ item.route.highlights[0] }}</p>
         </div>
-        <div class="itin-side">
-          <span class="itin-days">{{ item.total_days }} dagen</span>
-          <div class="itin-links">
-            <a class="itin-cta" href="{{ item.dossier_url }}">Open dossier →</a>
-            <a class="itin-guide" href="{{ item.seo_url }}">Lees gids</a>
-          </div>
+
+        <div class="ticket-stub-right">
+          <a class="ticket-open-btn" href="{{ item.dossier_url }}">
+            <span>Open dossier</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ticket-guide-link" href="{{ item.seo_url }}">Lees gids →</a>
         </div>
-      </li>
+      </article>
       {% endfor %}
-    </ol>
+    </div>
   </div>
 </section>
 
-<!-- TRAVEL STYLES INDEX (2-COLUMN RULED DIRECTORY) -->
-<section class="editorial-band no-print">
+<!-- BAND 4: AIRLINE BAGGAGE-TAG STYLE DIRECTORY -->
+<section class="tags-band no-print">
   <div class="container editorial-container">
     <div class="section-bar">
       <div>
-        <h2>Paklijst per reisstijl</h2>
-        <p class="section-sub">Startpunt op maat voor jouw manier van reizen.</p>
+        <p class="band-kicker band-kicker-light"><span class="kicker-slash" aria-hidden="true">///</span> BAGAGELABELS · PER REISSTIJL</p>
+        <h2>Kies jouw manier van reizen</h2>
       </div>
     </div>
 
-    <div class="style-index">
+    <div class="baggage-grid">
       {% for st in packing_styles %}
-      <a class="style-index-row" href="/paklijst/stijl/{{ st.slug }}">
-        <div class="style-index-text">
-          <strong>{{ st.name }}</strong>
-          <span>{{ st.intro }}</span>
+      <a class="baggage-tag" href="/paklijst/stijl/{{ st.slug }}">
+        <span class="tag-eyelet" aria-hidden="true"></span>
+        <div class="tag-body">
+          <div class="tag-head">
+            <strong>{{ st.name }}</strong>
+            <span class="tag-code">{{ st.default_days }}D</span>
+          </div>
+          <p>{{ st.intro }}</p>
         </div>
-        <span class="reg-arrow" aria-hidden="true">→</span>
+        <span class="tag-arrow" aria-hidden="true">→</span>
       </a>
       {% endfor %}
     </div>
