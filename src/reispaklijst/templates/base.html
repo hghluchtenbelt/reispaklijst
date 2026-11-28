@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
-  <meta name="theme-color" content="#10b981">
+  <meta name="theme-color" content="#0f9f74">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,21 +27,19 @@
   {% endfor %}
 </head>
 <body>
-  <div class="nav-wrap no-print">
-    <header class="site-header">
+  <header class="site-header no-print">
+    <div class="container header-inner">
       <a class="brand" href="/">
-        <img class="brand-mark" src="{{ asset_url('logo-mark.svg') }}" alt="" width="30" height="30">
+        <img class="brand-mark" src="{{ asset_url('logo-mark.svg') }}" alt="" width="28" height="28">
         <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
       </a>
       <nav class="site-nav" aria-label="Hoofdnavigatie">
         <a href="/landen">Landen</a>
-        <a href="/paklijst/stijl/handbagage">Handbagage</a>
-        <a href="/route/zuidoost-azie" class="nav-hide-xs">Rondreizen</a>
-        <a href="/over" class="nav-hide-sm">Over</a>
+        <a href="/route/zuidoost-azie">Rondreizen</a>
+        <a href="/paklijst/stijl/handbagage" class="nav-hide-xs">Handbagage</a>
       </nav>
-      <a class="nav-cta" href="/#kaart">Start je reis</a>
-    </header>
-  </div>
+    </div>
+  </header>
 
   <main>
     {% block content %}{% endblock %}
@@ -51,20 +49,19 @@
     <div class="container footer-grid">
       <div class="footer-col footer-brand">
         <a class="brand brand-on-dark" href="/">
-          <img class="brand-mark" src="{{ asset_url('logo-mark.svg') }}" alt="" width="28" height="28">
+          <img class="brand-mark" src="{{ asset_url('logo-mark.svg') }}" alt="" width="26" height="26">
           <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
         </a>
-        <p class="footer-note">Ik ga op reis: dit is mijn reis. Voer je route in en krijg direct je persoonlijke paklijst, landentips en eSIM-advies zonder account.</p>
+        <p class="footer-note">Voer je reis in en krijg direct je persoonlijke paklijst, tips per land en actueel eSIM-advies — zonder account.</p>
       </div>
       <div class="footer-col">
-        <h3>Populaire paklijsten</h3>
+        <h3>Populaire bestemmingen</h3>
         <ul>
           <li><a href="/paklijst/japan">Paklijst Japan</a></li>
           <li><a href="/paklijst/thailand">Paklijst Thailand</a></li>
           <li><a href="/paklijst/indonesie">Paklijst Indonesië</a></li>
           <li><a href="/paklijst/verenigde-staten">Paklijst Verenigde Staten</a></li>
-          <li><a href="/paklijst/stijl/handbagage">Alleen handbagage</a></li>
-          <li><a href="/paklijst/stijl/backpacken">Backpacken</a></li>
+          <li><a href="/landen">Alle 236 landen</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -72,16 +69,15 @@
         <ul>
           <li><a href="/route/zuidoost-azie">Zuidoost-Azië</a></li>
           <li><a href="/route/japan-zuid-korea">Japan en Zuid-Korea</a></li>
-          <li><a href="/route/zuid-afrika-namibie">Zuid-Afrika en Namibië</a></li>
-          <li><a href="/landen">Alle 236 landen</a></li>
+          <li><a href="/paklijst/stijl/handbagage">Alleen handbagage</a></li>
           <li><a href="/over">Over deze site</a></li>
           <li><a href="/privacy">Privacy</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>Kaartgegevens: Natural Earth (publiek domein). Live eSIM-prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a>.</span>
-      <span>Geen cookies, je paklijst blijft lokaal in je browser.</span>
+      <span>Kaart: Natural Earth · Live eSIM-prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a></span>
+      <span>Geen cookies, je lijst blijft in je browser</span>
     </div>
   </footer>
 

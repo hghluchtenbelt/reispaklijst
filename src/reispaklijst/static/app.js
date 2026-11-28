@@ -153,7 +153,9 @@
   const searchDropdown = document.getElementById("search-results");
   const quickPresets = document.getElementById("quick-presets");
   const stopsList = document.getElementById("route-stops");
-  const mapRouteActions = document.getElementById("map-route-actions");
+  const btnMapReset = document.getElementById("btn-map-reset");
+  const btnToggleOptions = document.getElementById("btn-toggle-options");
+  const optionsDrawer = document.getElementById("trip-options-drawer");
   const btnShare = document.getElementById("btn-share");
   const btnClear = document.getElementById("btn-clear-route");
 
@@ -231,6 +233,9 @@
   function applyViewBox(vb) {
     viewBox = vb;
     svg.setAttribute("viewBox", vb.map((n) => Math.round(n)).join(" "));
+    if (btnMapReset && world) {
+      btnMapReset.hidden = vb[2] >= world.width * 0.88;
+    }
     drawSmallDots();
     drawRouteOverlay();
   }
@@ -646,7 +651,6 @@
     stopsList.innerHTML = "";
     const hasStops = state.stops.length > 0;
     if (quickPresets) quickPresets.hidden = hasStops;
-    if (mapRouteActions) mapRouteActions.hidden = !hasStops;
     if (!hasStops) return;
 
     state.stops.forEach((stop, idx) => {
@@ -811,8 +815,15 @@
     }
   });
 
-  // --- PRESETS, MODIFIERS, TABS ---
-  document.querySelectorAll(".preset-chip").forEach((btn) => {
+  // --- PRESETS, COLLAPSIBLE OPTIONS DRAWER, MODIFIERS, TABS ---
+  btnToggleOptions?.addEventListener("click", () => {
+    if (!optionsDrawer) return;
+    const willOpen = optionsDrawer.hidden;
+    optionsDrawer.hidden = !willOpen;
+    btnToggleOptions.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  document.querySelectorAll(".quick-text-btn, .preset-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
       const pairs = btn.dataset.preset.split(",").map((chunk) => {
         const [code, d] = chunk.split(":");
