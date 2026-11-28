@@ -1,29 +1,19 @@
 # DESIGN.md — Reispaklijst.nl
 
-Locked design system for all pages of `reispaklijst.nl`, audited against **Hallmark v2.0** and **avoid-ai-design v0.5**.
+Locked consumer-travel design system for `reispaklijst.nl`, built around the user's Stippl visual reference and audited for craft, legibility, and zero-friction route building.
 
-## Art Direction
-**Dutch Cartographic & Wayfinding Utility** (inspired by Bosatlas maps, Schiphol Mijksenaar signage, and Dutch railway timetables). Practical, calm, high-contrast, zero ornamental chrome. The map and checklist are the product; everything else steps back.
+## Visual Direction
+**Warm, Modern Consumer Travel App** — airy pastel atmospheric hero canvas (`#fdf3f5` → `#f2f9f7`), floating pill navigation bar, deep pine-navy ink (`#132a3e`), vibrant travel emerald (`#10b981` / `#0d9468`) primary accent, editorial italic serif display pairing (`Instrument Serif` in emerald alongside `Plus Jakarta Sans` ExtraBold), crisp rounded cards with drawn SVG category icons, and an interactive split-screen hero + live world map so the packing list surfaces right at the fold.
 
 ## Color Tokens (`:root`)
-- `--paper: #f6f7f5` — Cool archival paper page canvas
-- `--surface: #ffffff` — Primary sheet / card surface
-- `--surface-2: #ecefe9` — Subtle recessed table / control surface
-- `--ink: #11161b` — Primary ink (headings, body, active controls)
-- `--ink-2: #434e59` — Secondary prose and labels (WCAG AA+)
-- `--ink-3: #63707d` — Subtle hints and counts
-- `--line: #d6dde3` / `--line-strong: #9aa9b8` — Crisp structural hairlines
-- `--cobalt: #1446a0` / `--cobalt-2: #0d337a` / `--cobalt-soft: #eaf0fa` — Primary interactive accent, selected countries on the map, primary actions
-- `--forest: #14634b` / `--forest-bg: #e6f3ee` / `--forest-line: #a7d5c6` — EU-roaming valid, packed progress, positive checks
-- `--signal: #7a5400` / `--signal-bg: #fdf5d7` / `--signal-line: #e9cf7c` — Schiphol wayfinding amber for adapter/visa/border notices
-- `--sea: #d6e6f2` / `--land: #ffffff` / `--coast: #7b9db9` / `--land-hover: #bed8ee` — Cartographic map palette
+- `--bg: #ffffff` / `--bg-soft: #f7f9fb` — Clean primary canvas
+- `--hero-wash: linear-gradient(135deg, #fdf2f4 0%, #f5f9f8 58%, #eef7fb 100%)` — Soft airy hero atmosphere
+- `--surface: #ffffff` — Elevated sheet & card surfaces
+- `--ink: #132a3e` / `--ink-2: #4a5e72` / `--ink-3: #6c8094` — Friendly high-contrast pine-navy ink
+- `--emerald: #10b981` / `--emerald-2: #0a8f63` / `--emerald-soft: #e6f8f1` / `--emerald-line: #a7e5ce` — Brand primary, selected map countries, primary buttons, serif italic accent
+- `--amber-ink: #8a5000` / `--amber-bg: #fef6e4` / `--amber-line: #f3d598` — Action-required alerts (visas, plug adapters, border warnings)
+- `--sea: #e5f3fa` / `--land: #ffffff` / `--coast: #9fc2d9` / `--land-hover: #cde8de` — Soft, friendly modern cartography
 
 ## Typography
-- **Single Face:** `IBM Plex Sans` throughout, with `font-variant-numeric: tabular-nums` for ISO country codes (`JP`, `TH`), durations (`14d`), voltages (`230V`), and prices (`€ 4,49`). Sentence case, tight display tracking `-0.025em`, single weight and single color per heading — never italic word accents, never tracked ALL-CAPS eyebrows, never decorative monospace labels.
-
-## Structural Invariants
-- Zero literal colors or `font-family` declarations outside `:root`.
-- `overflow-x: clip` on `html` and `body`.
-- Instant `:focus-visible` ring (`2px solid var(--cobalt)`) on every interactive control.
-- Zero `transition: all`, zero `backdrop-filter` glassmorphism, zero colored card stripes, zero hover-lift card bounces, zero arrows glued to CTA labels, zero middle-dot meta strings.
-- Full `@media (prefers-reduced-motion: reduce)` and clean 2-column A4 `@media print` layout.
+- **UI & Display:** `Plus Jakarta Sans` (400, 500, 600, 700, 800) with `tabular-nums` for days, counts, and prices.
+- **Editorial Accent:** `Instrument Serif` italic in `--emerald-2` for the hero's second display line ("Pak elke reis in minuten."), matching the user's Stippl reference.

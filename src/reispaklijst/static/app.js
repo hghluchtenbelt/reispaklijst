@@ -1,4 +1,4 @@
-/* Reispaklijst.nl — Interactive World Map, Route Builder & Instant Trip Dossier */
+/* Reispaklijst.nl — Interactive World Map, Scale-Locked Markers, On-Map Labels & Trip Sheet */
 (() => {
   "use strict";
 
@@ -6,6 +6,21 @@
   const STORAGE_ROUTE = "reispaklijst_route_v1";
   const STORAGE_CHECKS = "reispaklijst_checks_v1";
   const STORAGE_CUSTOM = "reispaklijst_custom_v1";
+
+  const CATEGORY_ICONS = {
+    documenten:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5h7"/></svg>',
+    elektronica:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></svg>',
+    kleding:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4 3 7l3 2v11h12V9l3-2-3-3-3 1.5a4 4 0 0 1-6 0L6 4z"/></svg>',
+    gezondheid:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M12 9v7M8.5 12.5h7"/></svg>',
+    onderweg:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20V9a6 6 0 0 1 12 0v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 9V6a3 3 0 0 1 6 0v3M6 14h12"/></svg>',
+    eigen:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+  };
 
   function readJSON(key, fallback) {
     try {
@@ -117,7 +132,9 @@
   let world = null;
   let countryMap = new Map();
   let shapeMap = new Map();
+  let smallShapes = [];
   let currentDossier = null;
+  let lastEsimData = null;
   let esimAbort = null;
   let tripTimer = null;
   let viewBox = [180, 110, 6040, 2944];
@@ -126,23 +143,27 @@
   const svg = document.getElementById("world-svg");
   const gOther = document.getElementById("map-other");
   const gCountries = document.getElementById("map-countries");
+  const gDots = document.getElementById("map-dots");
   const gRoutes = document.getElementById("map-routes");
   const gPins = document.getElementById("map-pins");
   const tooltip = document.getElementById("map-tooltip");
-  const mapHint = document.getElementById("map-hint");
 
   const searchInput = document.getElementById("country-search");
+  const btnSearchGo = document.getElementById("btn-search-go");
   const searchDropdown = document.getElementById("search-results");
+  const quickPresets = document.getElementById("quick-presets");
   const stopsList = document.getElementById("route-stops");
-  const routeMeta = document.getElementById("route-meta");
+  const mapRouteActions = document.getElementById("map-route-actions");
   const btnShare = document.getElementById("btn-share");
   const btnClear = document.getElementById("btn-clear-route");
 
   const dossierSection = document.getElementById("dossier-section");
-  const summaryStats = document.getElementById("summary-stats");
+  const sheetTripTitle = document.getElementById("sheet-trip-title");
+  const sheetTripSub = document.getElementById("sheet-trip-sub");
+  const diagnosticLedger = document.getElementById("diagnostic-ledger");
   const badgePack = document.getElementById("badge-pack");
   const badgeCountries = document.getElementById("badge-countries");
-  const insightsStrip = document.getElementById("insights-strip");
+  const badgeEsim = document.getElementById("badge-esim");
   const packingGrid = document.getElementById("packing-grid");
   const countriesDossier = document.getElementById("countries-dossier");
   const esimContainer = document.getElementById("esim-container");
@@ -175,6 +196,12 @@
     return state.stops.map((s) => `${s.code}:${s.days}`).join(",");
   }
 
+  function setActiveContinent(partSlug) {
+    document.querySelectorAll(".continent-btn").forEach((b) => {
+      b.classList.toggle("is-active", Boolean(partSlug && b.dataset.part === partSlug));
+    });
+  }
+
   function persistState() {
     writeJSON(STORAGE_ROUTE, {
       stops: state.stops,
@@ -194,10 +221,17 @@
     window.history.replaceState(null, "", newUrl);
   }
 
-  // --- SVG VIEWBOX ANIMATION & PAN/ZOOM ---
+  // --- SVG VIEWBOX ANIMATION & SCALE-LOCKED OVERLAYS ---
+  function svgUnitsPerPx() {
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width) return viewBox[2] / 720;
+    return viewBox[2] / rect.width;
+  }
+
   function applyViewBox(vb) {
     viewBox = vb;
     svg.setAttribute("viewBox", vb.map((n) => Math.round(n)).join(" "));
+    drawSmallDots();
     drawRouteOverlay();
   }
 
@@ -221,7 +255,7 @@
 
   function clampViewBox(vb) {
     if (!world) return vb;
-    const minW = world.width * 0.12;
+    const minW = world.width * 0.14;
     const maxW = world.width;
     let [x, y, w, h] = vb;
     w = Math.max(minW, Math.min(maxW, w));
@@ -239,10 +273,10 @@
     const y0 = Math.min(...boxes.map((b) => b[1]));
     const x1 = Math.max(...boxes.map((b) => b[2]));
     const y1 = Math.max(...boxes.map((b) => b[3]));
-    const margin = 0.24;
+    const margin = 0.38;
     let w = (x1 - x0) * (1 + 2 * margin);
     let h = (y1 - y0) * (1 + 2 * margin);
-    w = Math.max(w, (h * world.width) / world.height, world.width * 0.22);
+    w = Math.max(w, (h * world.width) / world.height, world.width * 0.25);
     w = Math.min(w, world.width);
     h = (w * world.height) / world.width;
     const x = Math.min(Math.max((x0 + x1) / 2 - w / 2, 0), world.width - w);
@@ -251,6 +285,7 @@
   }
 
   function zoomBy(factor, cxRatio = 0.5, cyRatio = 0.5) {
+    setActiveContinent(null);
     const [x, y, w, h] = viewBox;
     const newW = w * factor;
     const newH = h * factor;
@@ -267,7 +302,6 @@
       startY: e.clientY,
       startVB: [...viewBox],
       moved: false,
-      pointerId: e.pointerId,
     };
   });
   window.addEventListener("pointermove", (e) => {
@@ -278,6 +312,7 @@
       dragInfo.moved = true;
       svg.classList.add("is-dragging");
       tooltip.hidden = true;
+      setActiveContinent(null);
     }
     if (dragInfo.moved) {
       const rect = svg.getBoundingClientRect();
@@ -312,6 +347,13 @@
     { passive: false }
   );
 
+  window.addEventListener("resize", () => {
+    if (world) {
+      drawSmallDots();
+      drawRouteOverlay();
+    }
+  });
+
   // --- WORLD MAP RENDERING ---
   function renderWorldSVG() {
     if (!world) return;
@@ -322,6 +364,7 @@
       gOther.appendChild(p);
     }
     const frag = document.createDocumentFragment();
+    smallShapes = [];
     for (const shape of world.shapes) {
       shapeMap.set(shape.code, shape);
       const path = document.createElementNS(SVG_NS, "path");
@@ -329,20 +372,44 @@
       path.setAttribute("class", "map-country");
       path.dataset.code = shape.code;
       frag.appendChild(path);
-
-      if (shape.small) {
-        const dot = document.createElementNS(SVG_NS, "circle");
-        dot.setAttribute("cx", shape.x);
-        dot.setAttribute("cy", shape.y);
-        dot.setAttribute("r", "24");
-        dot.setAttribute("class", "map-small-dot");
-        dot.dataset.code = shape.code;
-        frag.appendChild(dot);
-      }
+      if (shape.small) smallShapes.push(shape);
     }
     gCountries.appendChild(frag);
     updateMapHighlights();
+    drawSmallDots();
     drawRouteOverlay();
+  }
+
+  function drawSmallDots() {
+    gDots.innerHTML = "";
+    if (!world || !smallShapes.length) return;
+    const selected = new Set(state.stops.map((s) => s.code));
+    const isClose = viewBox[2] < world.width * 0.52;
+    if (!isClose && selected.size === 0) return;
+
+    const unit = svgUnitsPerPx();
+    const dotR = unit * 3.8;
+    const frag = document.createDocumentFragment();
+    for (const sh of smallShapes) {
+      const isSel = selected.has(sh.code);
+      if (!isClose && !isSel) continue;
+      if (
+        sh.x < viewBox[0] - 40 ||
+        sh.x > viewBox[0] + viewBox[2] + 40 ||
+        sh.y < viewBox[1] - 40 ||
+        sh.y > viewBox[1] + viewBox[3] + 40
+      ) {
+        continue;
+      }
+      const dot = document.createElementNS(SVG_NS, "circle");
+      dot.setAttribute("cx", sh.x);
+      dot.setAttribute("cy", sh.y);
+      dot.setAttribute("r", String(isSel ? dotR * 1.3 : dotR));
+      dot.setAttribute("class", `map-small-dot${isSel ? " is-selected" : ""}`);
+      dot.dataset.code = sh.code;
+      frag.appendChild(dot);
+    }
+    gDots.appendChild(frag);
   }
 
   function updateMapHighlights() {
@@ -350,7 +417,6 @@
     gCountries.querySelectorAll("[data-code]").forEach((el) => {
       el.classList.toggle("is-selected", selected.has(el.dataset.code));
     });
-    mapHint.classList.toggle("is-hidden", state.stops.length > 0);
   }
 
   function drawRouteOverlay() {
@@ -361,7 +427,10 @@
     const pts = state.stops
       .map((s, idx) => {
         const sh = shapeMap.get(s.code);
-        return sh ? { x: sh.x, y: sh.y, code: s.code, idx: idx + 1 } : null;
+        const meta = countryMap.get(s.code);
+        return sh && meta
+          ? { x: sh.x, y: sh.y, code: s.code, name: meta.name, days: s.days, idx: idx + 1 }
+          : null;
       })
       .filter(Boolean);
 
@@ -369,7 +438,7 @@
       const a = pts[i];
       const b = pts[i + 1];
       const dist = Math.hypot(b.x - a.x, b.y - a.y);
-      const lift = Math.min(dist * 0.28, 460);
+      const lift = Math.min(dist * 0.25, 340);
       const mx = (a.x + b.x) / 2;
       const my = (a.y + b.y) / 2 - lift;
       const d = `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`;
@@ -385,30 +454,89 @@
       gRoutes.appendChild(fg);
     }
 
-    const pinR = Math.max(22, Math.min(72, viewBox[2] * 0.0135));
-    const fontSize = pinR * 1.1;
+    const unit = svgUnitsPerPx();
+    const pinR = unit * 11;
+    const pinFont = unit * 11;
+    const labelFont = unit * 11.5;
+    const labelPadX = unit * 8;
+    const labelH = unit * 22;
+    // Seed placed obstacles with all pin circles so labels never cover another stop's pin
+    const placedLabels = pts.map((p) => ({
+      x: p.x - pinR,
+      y: p.y - pinR,
+      w: pinR * 2,
+      h: pinR * 2,
+    }));
 
     for (const pt of pts) {
       const g = document.createElementNS(SVG_NS, "g");
       g.setAttribute("class", "route-pin-group");
+
       const c = document.createElementNS(SVG_NS, "circle");
       c.setAttribute("cx", pt.x);
       c.setAttribute("cy", pt.y);
       c.setAttribute("r", pinR);
       c.setAttribute("class", "route-pin-circle");
+
       const t = document.createElementNS(SVG_NS, "text");
       t.setAttribute("x", pt.x);
       t.setAttribute("y", pt.y);
-      t.setAttribute("font-size", fontSize);
+      t.setAttribute("font-size", pinFont);
       t.setAttribute("class", "route-pin-text");
       t.textContent = String(pt.idx);
+
+      const labelStr = `${pt.name} ${pt.days}d`;
+      const estW = Math.max(unit * 54, labelStr.length * unit * 7 + labelPadX * 2);
+      const gap = pinR + unit * 6;
+      const candidates = [
+        { x: pt.x + gap, y: pt.y - labelH / 2 },
+        { x: pt.x - gap - estW, y: pt.y - labelH / 2 },
+        { x: pt.x - estW / 2, y: pt.y - pinR - labelH - unit * 4 },
+        { x: pt.x - estW / 2, y: pt.y + pinR + unit * 4 },
+      ];
+      let chosen = candidates[0];
+      for (const cand of candidates) {
+        const overlaps = placedLabels.some(
+          (b) =>
+            cand.x < b.x + b.w + unit * 4 &&
+            cand.x + estW + unit * 4 > b.x &&
+            cand.y < b.y + b.h + unit * 4 &&
+            cand.y + labelH + unit * 4 > b.y
+        );
+        const inBounds =
+          cand.x > viewBox[0] + unit * 8 &&
+          cand.x + estW < viewBox[0] + viewBox[2] - unit * 46;
+        if (!overlaps && inBounds) {
+          chosen = cand;
+          break;
+        }
+      }
+      placedLabels.push({ x: chosen.x, y: chosen.y, w: estW, h: labelH });
+
+      const rect = document.createElementNS(SVG_NS, "rect");
+      rect.setAttribute("x", chosen.x);
+      rect.setAttribute("y", chosen.y);
+      rect.setAttribute("width", estW);
+      rect.setAttribute("height", labelH);
+      rect.setAttribute("rx", unit * 6);
+      rect.setAttribute("class", "route-label-bg");
+
+      const lt = document.createElementNS(SVG_NS, "text");
+      lt.setAttribute("x", chosen.x + labelPadX);
+      lt.setAttribute("y", chosen.y + labelH / 2);
+      lt.setAttribute("font-size", labelFont);
+      lt.setAttribute("class", "route-label-text");
+      lt.innerHTML = `${escapeHtml(pt.name)} <tspan class="route-label-days">${pt.days}d</tspan>`;
+
+      g.appendChild(rect);
+      g.appendChild(lt);
       g.appendChild(c);
       g.appendChild(t);
       gPins.appendChild(g);
     }
   }
 
-  gCountries.addEventListener("pointermove", (e) => {
+  function handleMapHover(e) {
     const code = e.target?.dataset?.code;
     if (!code || dragInfo?.moved) {
       tooltip.hidden = true;
@@ -420,30 +548,33 @@
     const stageRect = svg.parentElement.getBoundingClientRect();
     const left = e.clientX - stageRect.left;
     const top = e.clientY - stageRect.top;
-    const flip = left > stageRect.width - 230;
+    const flip = left > stageRect.width - 220;
     tooltip.style.left = `${left}px`;
     tooltip.style.top = `${top}px`;
     tooltip.style.transform = flip ? "translate(calc(-100% - 14px), -50%)" : "translate(14px, -50%)";
     const statusText = inRoute ? "In je route (klik om te verwijderen)" : "Klik om toe te voegen";
     tooltip.innerHTML = `<strong>${escapeHtml(meta.name)} (${meta.code})</strong><span>${statusText}, ${meta.eu ? "EU-roaming" : "eSIM"}</span>`;
     tooltip.hidden = false;
-  });
+  }
 
-  gCountries.addEventListener("pointerleave", () => {
-    tooltip.hidden = true;
-  });
-
-  gCountries.addEventListener("click", (e) => {
+  function handleMapClick(e) {
     if (performance.now() < (svg._suppressClickUntil || 0)) return;
     const code = e.target?.dataset?.code;
     if (!code || !countryMap.has(code)) return;
     toggleCountry(code);
+  }
+
+  gCountries.addEventListener("pointermove", handleMapHover);
+  gDots.addEventListener("pointermove", handleMapHover);
+  svg.addEventListener("pointerleave", () => {
+    tooltip.hidden = true;
   });
+  gCountries.addEventListener("click", handleMapClick);
+  gDots.addEventListener("click", handleMapClick);
 
   document.querySelectorAll(".continent-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".continent-btn").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+      setActiveContinent(btn.dataset.part);
       const box = btn.dataset.box.split(",").map(Number);
       animateViewBox(box);
     });
@@ -454,11 +585,11 @@
       const act = btn.dataset.zoom;
       if (act === "in") zoomBy(0.72);
       else if (act === "out") zoomBy(1.38);
-      else if (act === "fit") animateViewBox(computeFitBox(state.stops.map((s) => s.code)));
-      else if (act === "reset") {
-        document.querySelectorAll(".continent-btn").forEach((b) =>
-          b.classList.toggle("is-active", b.dataset.part === "wereld")
-        );
+      else if (act === "fit") {
+        setActiveContinent(state.stops.length ? null : "wereld");
+        animateViewBox(computeFitBox(state.stops.map((s) => s.code)));
+      } else if (act === "reset") {
+        setActiveContinent("wereld");
         animateViewBox(world ? [...world.whole] : [180, 110, 6040, 2944]);
       }
     });
@@ -499,28 +630,24 @@
   function onRouteChanged(autoZoom) {
     persistState();
     updateMapHighlights();
+    drawSmallDots();
     drawRouteOverlay();
     renderStopsStrip();
     if (autoZoom && state.stops.length) {
+      setActiveContinent(null);
       animateViewBox(computeFitBox(state.stops.map((s) => s.code)));
+    } else if (!state.stops.length) {
+      setActiveContinent("wereld");
     }
     scheduleTripFetch();
   }
 
-  // --- ROUTE STOPS STRIP ---
   function renderStopsStrip() {
     stopsList.innerHTML = "";
     const hasStops = state.stops.length > 0;
-    btnShare.hidden = !hasStops;
-    btnClear.hidden = !hasStops;
-
-    if (!hasStops) {
-      routeMeta.textContent = "Nog geen landen gekozen — klik op de kaart of zoek een land";
-      return;
-    }
-
-    const totalDays = state.stops.reduce((sum, s) => sum + s.days, 0);
-    routeMeta.textContent = `${state.stops.length} ${state.stops.length === 1 ? "land" : "landen"}, ${totalDays} dagen totaal`;
+    if (quickPresets) quickPresets.hidden = hasStops;
+    if (mapRouteActions) mapRouteActions.hidden = !hasStops;
+    if (!hasStops) return;
 
     state.stops.forEach((stop, idx) => {
       const meta = countryMap.get(stop.code);
@@ -530,16 +657,16 @@
       li.className = "stop-pill";
       li.draggable = true;
       li.dataset.idx = String(idx);
+      li.title = "Sleep om de volgorde aan te passen";
       li.innerHTML = `
         <span class="stop-num">${idx + 1}</span>
         <span class="stop-name">${escapeHtml(meta.name)}</span>
         <span class="day-stepper">
-          <button type="button" data-act="dec" aria-label="Minder dagen">−</button>
+          <button type="button" data-act="dec" aria-label="Minder dagen voor ${escapeHtml(meta.name)}">−</button>
           <span>${stop.days}d</span>
-          <button type="button" data-act="inc" aria-label="Meer dagen">+</button>
+          <button type="button" data-act="inc" aria-label="Meer dagen voor ${escapeHtml(meta.name)}">+</button>
         </span>
-        ${state.stops.length > 1 ? `<button type="button" class="stop-ctrl-btn" data-act="left" title="Eerder in route" aria-label="Eerder">&lt;</button><button type="button" class="stop-ctrl-btn" data-act="right" title="Later in route" aria-label="Later">&gt;</button>` : ""}
-        <button type="button" class="stop-ctrl-btn stop-remove" data-act="remove" title="Verwijder ${escapeHtml(meta.name)}" aria-label="Verwijder ${escapeHtml(meta.name)}">×</button>
+        <button type="button" class="stop-remove" data-act="remove" title="Verwijder ${escapeHtml(meta.name)}" aria-label="Verwijder ${escapeHtml(meta.name)}">×</button>
       `;
 
       li.addEventListener("click", (e) => {
@@ -551,10 +678,6 @@
         } else if (act === "inc") {
           stop.days = Math.min(180, stop.days + (stop.days >= 14 ? 2 : 1));
           onRouteChanged(false);
-        } else if (act === "left") {
-          moveStop(idx, idx - 1);
-        } else if (act === "right") {
-          moveStop(idx, idx + 1);
         } else if (act === "remove") {
           state.stops.splice(idx, 1);
           onRouteChanged(false);
@@ -632,8 +755,19 @@
     searchDropdown.hidden = false;
   }
 
+  function pickFocusedSearch() {
+    if (focusedIdx >= 0 && lastMatches[focusedIdx]) {
+      addCountry(lastMatches[focusedIdx].code);
+      searchInput.value = "";
+      searchDropdown.hidden = true;
+    } else {
+      searchInput.focus();
+    }
+  }
+
   searchInput.addEventListener("input", renderSearchDropdown);
   searchInput.addEventListener("focus", renderSearchDropdown);
+  btnSearchGo?.addEventListener("click", pickFocusedSearch);
   searchInput.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" && lastMatches.length) {
       e.preventDefault();
@@ -643,11 +777,9 @@
       e.preventDefault();
       focusedIdx = (focusedIdx - 1 + lastMatches.length) % lastMatches.length;
       updateSearchFocus();
-    } else if (e.key === "Enter" && focusedIdx >= 0 && lastMatches[focusedIdx]) {
+    } else if (e.key === "Enter") {
       e.preventDefault();
-      addCountry(lastMatches[focusedIdx].code);
-      searchInput.value = "";
-      searchDropdown.hidden = true;
+      pickFocusedSearch();
     } else if (e.key === "Escape") {
       searchDropdown.hidden = true;
     }
@@ -690,7 +822,6 @@
       state.styles = new Set((btn.dataset.styles || "").split(",").filter(Boolean));
       syncControlsFromState();
       onRouteChanged(true);
-      dossierSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
@@ -726,6 +857,8 @@
 
   btnClear?.addEventListener("click", () => {
     state.stops = [];
+    lastEsimData = null;
+    if (badgeEsim) badgeEsim.hidden = true;
     onRouteChanged(false);
     animateViewBox(world ? [...world.whole] : [180, 110, 6040, 2944]);
   });
@@ -860,38 +993,125 @@
       const params = new URLSearchParams({ route: routeKey(), verbruik: state.usage });
       const resp = await fetch(`/api/esim/trip?${params.toString()}`, { signal: esimAbort.signal });
       if (!resp.ok) throw new Error("HTTP " + resp.status);
-      const data = await resp.json();
-      renderEsimAdvice(data);
+      lastEsimData = await resp.json();
+      if (badgeEsim) {
+        if (lastEsimData.non_eu_stops?.length === 0) {
+          badgeEsim.textContent = "EU";
+          badgeEsim.hidden = false;
+        } else if (lastEsimData.separate_total_label) {
+          badgeEsim.textContent = `vanaf ${lastEsimData.separate_total_label}`;
+          badgeEsim.hidden = false;
+        } else {
+          badgeEsim.hidden = true;
+        }
+      }
+      renderEsimAdvice(lastEsimData);
+      if (currentDossier) renderDiagnosticLedger(currentDossier);
     } catch (err) {
       if (err.name === "AbortError") return;
       esimContainer.innerHTML = `<div class="loading-box">Kon eSIM-advies niet laden. <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">Bekijk direct op esimreisvergelijker.nl</a></div>`;
     }
   }
 
-  // --- RENDER DOSSIER ---
-  function renderDossier(d) {
+  // --- DIAGNOSTIC STRIP ---
+  function renderDiagnosticLedger(d) {
     const s = d.summary;
-    badgeCountries.textContent = String(s.country_count);
+    const visaNeeded = d.countries.filter((c) => ["eta", "evisa"].includes(c.visa_action));
+    const voaCountries = d.countries.filter((c) => c.visa_action === "voa");
 
-    const pills = [
-      `<span class="stat-pill">${s.country_count} ${s.country_count === 1 ? "land" : "landen"}, ${s.total_days} dagen</span>`,
-      s.adapter_needed
-        ? `<span class="stat-pill is-warn">Wereldstekker: Type ${s.plugs_needed.join("/")}</span>`
-        : `<span class="stat-pill is-good">NL-stekker past</span>`,
-      s.non_eu_count > 0
-        ? `<span class="stat-pill is-warn">${s.non_eu_count} buiten EU (eSIM)</span>`
-        : `<span class="stat-pill is-good">Volledig EU-roaming</span>`,
+    let visaTone = "neutral";
+    let visaVal = "Geen visum vooraf";
+    let visaSub = s.non_eu_count ? "Geldig NL-paspoort verplicht" : "Paspoort of NL ID-kaart volstaat";
+    if (visaNeeded.length) {
+      visaTone = "warn";
+      visaVal = `Vooraf regelen (${visaNeeded.map((c) => c.name).join(", ")})`;
+      visaSub = "Vraag ESTA, eTA of e-visum op tijd aan";
+    } else if (voaCountries.length) {
+      visaTone = "warn";
+      visaVal = `Visum bij aankomst (${voaCountries.map((c) => c.name).join(", ")})`;
+      visaSub = "Of regel vooraf online als e-VOA";
+    }
+
+    const typeM = d.countries.filter((c) => c.plugs_label.includes("Type M"));
+    let plugTone = "good";
+    let plugVal = "NL-stekker past";
+    let plugSub = "Geen reisadapter nodig";
+    if (typeM.length) {
+      plugTone = "warn";
+      plugVal = "Speciale Type M-stekker nodig";
+      plugSub = `Voor ${typeM.map((c) => c.name).join(", ")}`;
+    } else if (s.adapter_needed) {
+      plugTone = "warn";
+      plugVal = `Wereldstekker: Type ${s.plugs_needed.join(", ")}`;
+      plugSub = "NL-stekkers passen niet overal direct";
+    } else if (s.plugs_needed.length) {
+      plugTone = "neutral";
+      plugVal = "Platte NL-stekker past";
+      plugSub = `Ook Type ${s.plugs_needed.join("/")} op je route`;
+    }
+
+    let esimTone = "good";
+    let esimVal = "EU-roaming inbegrepen";
+    let esimSub = "Eigen NL-bundel werkt zonder extra kosten";
+    if (s.non_eu_count > 0) {
+      esimTone = s.eu_count > 0 ? "warn" : "neutral";
+      esimVal = s.eu_count > 0
+        ? `Let op grens: ${s.non_eu_count} buiten EU`
+        : `${s.non_eu_count} ${s.non_eu_count === 1 ? "land" : "landen"} buiten EU (eSIM)`;
+      if (lastEsimData?.separate_total_label) {
+        esimSub = `Vanaf ${lastEsimData.separate_total_label} via esimreisvergelijker.nl`;
+      } else if (lastEsimData?.multi_bundles?.length) {
+        esimSub = `Regionale bundel vanaf ${lastEsimData.multi_bundles[0].price_label}`;
+      } else {
+        esimSub = "Zie tabblad eSIM-advies voor live prijzen";
+      }
+    }
+
+    let tripTone = "neutral";
+    const tripVal = `${s.country_count} ${s.country_count === 1 ? "land" : "landen"}, ${s.total_days} dagen`;
+    let tripSub = `Valuta: ${s.currencies.slice(0, 3).join(", ")}${s.currencies.length > 3 ? " +" : ""}`;
+    if (s.month_name) {
+      const off = d.countries.filter((c) => c.month_ok === false).map((c) => c.name);
+      if (off.length === 0) {
+        tripTone = "good";
+        tripSub = `${s.month_name[0].toUpperCase() + s.month_name.slice(1)} is sterke reistijd`;
+      } else {
+        tripSub = `${s.month_name[0].toUpperCase() + s.month_name.slice(1)}: check weer voor ${off.join(", ")}`;
+      }
+    }
+
+    const cells = [
+      { kicker: "Visum en inreis", val: visaVal, sub: visaSub, tone: visaTone },
+      { kicker: "Stopcontact", val: plugVal, sub: plugSub, tone: plugTone },
+      { kicker: "Mobiel internet", val: esimVal, sub: esimSub, tone: esimTone },
+      { kicker: "Route en valuta", val: tripVal, sub: tripSub, tone: tripTone },
     ];
-    if (s.handbagage) pills.push(`<span class="stat-pill is-good">Handbagage</span>`);
-    summaryStats.innerHTML = pills.join("");
 
-    insightsStrip.innerHTML = d.insights
+    diagnosticLedger.innerHTML = cells
       .map(
-        (ins) =>
-          `<div class="insight-card tone-${ins.tone}"><strong>${escapeHtml(ins.title)}</strong><p>${escapeHtml(ins.body)}</p></div>`
+        (c) => `
+        <div class="diag-cell tone-${c.tone}">
+          <span class="diag-kicker">${c.kicker}</span>
+          <strong class="diag-val">${escapeHtml(c.val)}</strong>
+          <span class="diag-sub">${escapeHtml(c.sub)}</span>
+        </div>`
       )
       .join("");
+  }
 
+  // --- RENDER DOSSIER ---
+  function renderDossier(d) {
+    badgeCountries.textContent = String(d.summary.country_count);
+    if (sheetTripTitle) {
+      sheetTripTitle.textContent = d.countries.map((c) => c.name).join(" → ");
+    }
+    if (sheetTripSub) {
+      const bits = [`${d.summary.total_days} dagen`, `${d.summary.country_count} ${d.summary.country_count === 1 ? "land" : "landen"}`];
+      if (d.summary.month_name) bits.push(d.summary.month_name);
+      if (d.summary.handbagage) bits.push("alleen handbagage");
+      sheetTripSub.textContent = bits.join(", ");
+    }
+    renderDiagnosticLedger(d);
     renderPackingList(d);
     renderCountriesDossier(d);
     renderTimeline(d);
@@ -933,9 +1153,13 @@
         });
         if (!visibleItems.length) return "";
         const catDone = cat.items.filter((it) => checks[it.id]).length;
+        const iconSvg = CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.eigen;
         return `
           <div class="pack-category">
-            <h3><span>${escapeHtml(cat.title)}</span><span class="cat-count">${catDone}/${cat.items.length}</span></h3>
+            <div class="pack-category-head">
+              <h3 class="pack-cat-title"><span class="cat-icon" aria-hidden="true">${iconSvg}</span><span>${escapeHtml(cat.title)}</span></h3>
+              <span class="cat-count">${catDone}/${cat.items.length}</span>
+            </div>
             <ul class="pack-list">
               ${visibleItems
                 .map((it) => {
@@ -1119,11 +1343,12 @@
       renderWorldSVG();
       renderStopsStrip();
       if (state.stops.length) {
+        setActiveContinent(null);
         applyViewBox(computeFitBox(state.stops.map((s) => s.code)));
         scheduleTripFetch();
       }
     })
     .catch(() => {
-      mapHint.textContent = "Wereldkaart kon niet laden — ververs de pagina.";
+      showToast("Wereldkaart kon niet laden — ververs de pagina.");
     });
 })();

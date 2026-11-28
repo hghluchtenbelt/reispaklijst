@@ -17,32 +17,31 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
-  <meta name="theme-color" content="#11161b">
+  <meta name="theme-color" content="#10b981">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset_url('style.css') }}">
   {% for schema in schemas or [] %}
   <script type="application/ld+json">{{ jsonld_script(schema) | safe }}</script>
   {% endfor %}
 </head>
 <body>
-  <header class="site-header no-print">
-    <div class="container header-inner">
+  <div class="nav-wrap no-print">
+    <header class="site-header">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="24" height="24"><rect width="32" height="32" rx="6" fill="#11161b"/><path d="M8 21 C12 11, 20 11, 24 11" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3.5"/><circle cx="8" cy="21" r="3.2" fill="#1446a0" stroke="#ffffff" stroke-width="1.8"/><circle cx="24" cy="11" r="3.2" fill="#d9a404"/></svg>
-        </span>
+        <img class="brand-mark" src="{{ asset_url('logo-mark.svg') }}" alt="" width="30" height="30">
         <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
       </a>
       <nav class="site-nav" aria-label="Hoofdnavigatie">
-        <a href="/#kaart">Routebouwer</a>
-        <a href="/landen">Alle landen</a>
+        <a href="/landen">Landen</a>
         <a href="/paklijst/stijl/handbagage">Handbagage</a>
-        <a href="/route/zuidoost-azie">Rondreizen</a>
+        <a href="/route/zuidoost-azie" class="nav-hide-xs">Rondreizen</a>
+        <a href="/over" class="nav-hide-sm">Over</a>
       </nav>
-    </div>
-  </header>
+      <a class="nav-cta" href="/#kaart">Start je reis</a>
+    </header>
+  </div>
 
   <main>
     {% block content %}{% endblock %}
@@ -51,13 +50,14 @@
   <footer class="site-footer no-print">
     <div class="container footer-grid">
       <div class="footer-col footer-brand">
-        <a class="brand" href="/">
+        <a class="brand brand-on-dark" href="/">
+          <img class="brand-mark" src="{{ asset_url('logo-mark.svg') }}" alt="" width="28" height="28">
           <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
         </a>
         <p class="footer-note">Ik ga op reis: dit is mijn reis. Voer je route in en krijg direct je persoonlijke paklijst, landentips en eSIM-advies zonder account.</p>
       </div>
       <div class="footer-col">
-        <h3>Bestemmingen &amp; stijlen</h3>
+        <h3>Populaire paklijsten</h3>
         <ul>
           <li><a href="/paklijst/japan">Paklijst Japan</a></li>
           <li><a href="/paklijst/thailand">Paklijst Thailand</a></li>
@@ -68,12 +68,12 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h3>Rondreizen &amp; info</h3>
+        <h3>Rondreizen en info</h3>
         <ul>
           <li><a href="/route/zuidoost-azie">Zuidoost-Azië</a></li>
           <li><a href="/route/japan-zuid-korea">Japan en Zuid-Korea</a></li>
           <li><a href="/route/zuid-afrika-namibie">Zuid-Afrika en Namibië</a></li>
-          <li><a href="/landen">Alle landen (A–Z)</a></li>
+          <li><a href="/landen">Alle 236 landen</a></li>
           <li><a href="/over">Over deze site</a></li>
           <li><a href="/privacy">Privacy</a></li>
         </ul>
