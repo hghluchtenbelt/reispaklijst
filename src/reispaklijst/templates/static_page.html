@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container narrow-container">
+    <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>{{ heading }}</span></nav>
+    <h1>{{ heading }}</h1>
+    {% if page_kind == 'over' %}
+    <p class="hero-lead">Reispaklijst.nl is gebouwd rond één simpel idee: <em>"Ik ga op reis: dit is mijn reis."</em></p>
+    <div class="prose">
+      <p>Het is geen uitgebreide dag-tot-dag reisplanner, maar de snelste manier om je reis praktisch voor te bereiden. Je klikt je landen aan op de kaart, geeft aan hoe lang je blijft en hoe je reist — en direct staat alles voor je klaar:</p>
+      <ul>
+        <li><strong>Een slimme paklijst</strong> zonder dubbele items, automatisch aangepast op jouw landen, klimaat, reisduur, reisstijl en handbagage-regels.</li>
+        <li><strong>Praktische tips per land &amp; per route</strong>: stopcontacten, visum/ESTA-regels voor Nederlandse paspoorten, kraanwater, geld en lokale valkuilen.</li>
+        <li><strong>Actueel eSIM-advies</strong> via de API van <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a>, inclusief EU-roamingcheck en regionale bundels bij meerlandenreizen.</li>
+      </ul>
+      <p>De wereldkaart en landcontouren zijn afkomstig van Natural Earth (publiek domein). Controleer officiële visum- en gezondheidsregels vóór vertrek altijd nog even op NederlandWereldwijd.nl en bij de GGD.</p>
+      {% if contact_email %}
+      <p>Vragen of suggesties? Mail gerust naar <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
+      {% endif %}
+    </div>
+    {% else %}
+    <p class="hero-lead">Kort en duidelijk: we volgen je niet.</p>
+    <div class="prose">
+      <ul>
+        <li><strong>Geen account &amp; geen trackingcookies:</strong> je hoeft niet in te loggen en we plaatsen geen advertentie- of volgcookies.</li>
+        <li><strong>Lokaal opgeslagen:</strong> jouw afgevinkte paklijst en eigen toegevoegde items blijven uitsluitend in de <code>localStorage</code> van je eigen browser staan.</li>
+        <li><strong>Deelbare links:</strong> wanneer je op "Deel link" klikt, zit je route in de URL-parameters zodat je hem kunt doorsturen aan reisgenoten.</li>
+        <li><strong>eSIM-prijzen:</strong> live eSIM-prijzen worden via onze eigen server opgehaald bij <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a>, zonder persoonsgegevens door te geven.</li>
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

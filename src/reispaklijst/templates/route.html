@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb no-print" aria-label="Kruimelpad">
+      <a href="/">Home</a> <span>/</span> <span>Rondreizen</span> <span>/</span> <span>{{ route_obj.short_title }}</span>
+    </nav>
+    <p class="eyebrow">Meerlanden-route · {{ dossier.summary.country_count }} landen · {{ dossier.summary.total_days }} dagen</p>
+    <h1>{{ route_obj.title }}</h1>
+    <p class="hero-lead">{{ route_obj.tagline }}. Alles op één plek: gecombineerde paklijst, landentips per stop en slim eSIM-advies voor de hele route.</p>
+
+    <div class="route-pill-banner">
+      {% for c in dossier.countries %}
+      <a class="route-banner-stop" href="/paklijst/{{ c.slug }}">
+        <span class="stop-num">{{ c.order }}</span>
+        <span>{{ c.flag }} <strong>{{ c.name }}</strong> · {{ c.days }} d</span>
+      </a>
+      {% if not loop.last %}<span class="banner-arrow">→</span>{% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="hero-cta-row no-print">
+      <a class="btn-primary" href="{{ builder_url }}#kaart">Bewerk deze route op de wereldkaart</a>
+      <button type="button" class="btn-outline" onclick="window.print()">Print / PDF paklijst</button>
+    </div>
+
+    <div class="route-highlights">
+      {% for hl in route_obj.highlights %}
+      <div class="insight-card tone-info">
+        <p>{{ hl }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE INSIGHTS -->
+<section class="content-band">
+  <div class="container">
+    <div class="insights-strip">
+      {% for ins in dossier.insights %}
+      <div class="insight-card tone-{{ ins.tone }}">
+        <strong>{{ ins.title }}</strong>
+        <p>{{ ins.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- PACKING LIST -->
+    <div class="section-head" style="margin-top:2rem">
+      <div>
+        <p class="eyebrow">Gecombineerd voor alle {{ dossier.summary.country_count }} landen</p>
+        <h2>Paklijst voor {{ route_obj.short_title }}</h2>
+      </div>
+    </div>
+    <div class="packing-grid" data-static-checklist="route-{{ route_obj.slug }}">
+      {% for cat in dossier.categories %}
+      <div class="pack-category">
+        <h3>{{ cat.title }}</h3>
+        <ul class="pack-list">
+          {% for it in cat["items"] %}
+          <li class="pack-item{% if it.essential %} is-essential{% endif %}">
+            <label>
+              <input type="checkbox" data-check-id="route-{{ route_obj.slug }}-{{ it.id }}">
+              <span class="pack-item-body">
+                <span class="pack-item-label">{{ it.label }}</span>
+                {% if it.note %}<small class="pack-item-note">{{ it.note }}</small>{% endif %}
+                {% if it.reason %}<span class="reason-tag">{{ it.reason }}</span>{% endif %}
+              </span>
+            </label>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRY BY COUNTRY CARDS -->
+<section class="content-band discovery-tinted">
+  <div class="container">
+    <p class="eyebrow">Per stop op de route</p>
+    <h2>Praktische tips per land</h2>
+    <div class="countries-dossier">
+      {% for c in dossier.countries %}
+      <article class="country-dossier-card">
+        <div class="country-dossier-head">
+          <div class="country-dossier-title">
+            <span class="stop-num">{{ c.order }}</span>
+            <h3>{{ c.flag }} <a href="/paklijst/{{ c.slug }}">{{ c.name }}</a></h3>
+            <span class="days-pill">{{ c.days }} dagen</span>
+          </div>
+          {% if c.has_map %}
+          <img class="dossier-sil" src="/static/maps/{{ c.code | lower }}.svg" alt="" width="56" height="40" loading="lazy">
+          {% endif %}
+        </div>
+        <div class="mini-facts-grid">
+          <div><span>Stopcontact</span><strong>{{ c.plugs_label }} ({{ c.voltage }})</strong></div>
+          <div><span>Kraanwater</span><strong>{% if c.water == 'drinkbaar' %}Drinkbaar{% elif c.water == 'voorzichtig' %}Wisselend{% else %}Niet drinkbaar{% endif %}</strong></div>
+          <div><span>Valuta</span><strong>{{ c.currency_code }}</strong></div>
+          <div><span>Roaming</span><strong>{% if c.eu_roaming %}EU-roaming{% else %}Buiten EU (eSIM){% endif %}</strong></div>
+        </div>
+        <p class="dossier-visa"><strong>Visum:</strong> {{ c.visa }}</p>
+        <ul class="tips-list">
+          {% for tip in c.tips %}
+          <li>{{ tip }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ESIM SECTION -->
+<section class="content-band">
+  <div class="container">
+    <p class="eyebrow">eSIM-advies via esimreisvergelijker.nl</p>
+    <h2>Mobiel internet voor deze rondreis</h2>
+    {% if esim_advice.multi_bundles %}
+    <div class="bundle-highlight">
+      <strong>Slimme tip: één bundel voor meerdere landen op je route</strong>
+      <div class="bundle-grid">
+        {% for b in esim_advice.multi_bundles %}
+        <div class="bundle-card">
+          <div>
+            <strong>{{ b.provider_name }} · {{ b.bundle_name }}</strong>
+            <span>Dekt {{ b.covered_names | join(', ') }} ({{ b.bundle_total_countries }} landen totaal) · {{ b.data_label }} · {{ b.days_label }}</span>
+          </div>
+          <a class="esim-price-pill" href="{{ b.url }}" target="_blank" rel="noopener">{{ b.price_label }}</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="esim-stops-grid">
+      {% for c in esim_advice.eu_stops %}
+      <div class="card-surface">
+        <h3>{{ c.flag }} {{ c.name }} ({{ c.days }}d)</h3>
+        <p class="is-good"><strong>EU-roaming actief</strong> — je gebruikt hier gewoon je Nederlandse bundel.</p>
+      </div>
+      {% endfor %}
+      {% for c in esim_advice.non_eu_stops %}
+      <div class="card-surface">
+        <h3>{{ c.flag }} {{ c.name }} ({{ c.days }}d · advies {{ c.recommended_label }})</h3>
+        {% if c.plans %}
+        <ul class="esim-mini-list">
+          {% for p in c.plans[:3] %}
+          <li>
+            <div><strong>{{ p.provider_name }}</strong><span>{{ p.data_label }} · {{ p.days_label }}</span></div>
+            <a class="esim-price-pill" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.price_label }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">Bekijk actuele eSIM-prijzen voor {{ c.name }} op esimreisvergelijker.nl.</p>
+        {% endif %}
+        <a class="text-link" href="{{ c.compare_url }}" target="_blank" rel="noopener">Alle eSIMs voor {{ c.name }} →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ & OTHER ROUTES -->
+<section class="content-band discovery-tinted">
+  <div class="container narrow-container">
+    <h2>Veelgestelde vragen</h2>
+    <div class="faq-list">
+      {% for q, a in faqs %}
+      <details class="faq-item" {% if loop.first %}open{% endif %}>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="discovery-section no-print">
+  <div class="container">
+    <h2>Meer populaire rondreizen</h2>
+    <div class="route-cards-grid">
+      {% for r in other_routes %}
+      <a class="route-card" href="/route/{{ r.slug }}">
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.tagline }}</p>
+        <span class="route-card-cta">Bekijk route →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

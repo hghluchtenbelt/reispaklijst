@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-atlas" id="kaart">
+  <div class="container">
+    <div class="hero-top">
+      <div class="hero-copy">
+        <p class="eyebrow">Ik ga op reis · Dit is mijn reis</p>
+        <h1>Klik je reis op de kaart.<br><em>Wij bouwen alles eromheen.</em></h1>
+        <p class="hero-lead">Geen losse lijstjes meer zoeken. Voer één of meerdere landen in en krijg binnen seconden je slimme paklijst, stopcontact- &amp; visumcheck, praktische landentips en actueel eSIM-advies.</p>
+      </div>
+      <div class="hero-search-wrap">
+        <label class="sr-only" for="country-search">Zoek een land of bestemming</label>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="country-search" type="search" autocomplete="off" placeholder="Typ een land of plek… bijv. Japan, Bali, VS, Spanje" aria-autocomplete="list" aria-controls="search-results">
+          <kbd class="search-kbd">/</kbd>
+        </div>
+        <div id="search-results" class="search-dropdown" role="listbox" hidden></div>
+        <div class="quick-presets" aria-label="Snel starten met populaire reizen">
+          <span class="quick-label">Snel starten:</span>
+          <button type="button" class="preset-chip" data-preset="JP:14" data-styles="stedentrip,wandelen">🇯🇵 Japan 2 wk</button>
+          <button type="button" class="preset-chip" data-preset="TH:9,KH:4,VN:8" data-styles="backpacken,strand">🇹🇭 Zuidoost-Azië 3 wk</button>
+          <button type="button" class="preset-chip" data-preset="SG:3,ID:14" data-styles="strand,backpacken">🇮🇩 Singapore &amp; Bali</button>
+          <button type="button" class="preset-chip" data-preset="US:14,CA:7" data-styles="roadtrip,wandelen">🇺🇸 VS &amp; Canada</button>
+          <button type="button" class="preset-chip" data-preset="ZA:12,NA:10" data-styles="roadtrip,wandelen">🇿🇦 Zuid-Afrika &amp; Namibië</button>
+          <button type="button" class="preset-chip" data-preset="ES:7" data-styles="strand">🇪🇸 Spanje 1 wk</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE WORLD MAP STAGE -->
+    <div class="atlas-card" data-trip-builder='{{ initial_state | tojson }}'>
+      <div class="atlas-toolbar">
+        <div class="continent-tabs" role="tablist" aria-label="Zoom naar werelddeel">
+          {% for part in world_parts %}
+          <button type="button" class="continent-btn{% if loop.first %} is-active{% endif %}" data-part="{{ part.slug }}" data-box="{{ part.box | join(',') }}">{{ part.name }}</button>
+          {% endfor %}
+        </div>
+        <div class="map-controls">
+          <button type="button" class="icon-btn" data-zoom="fit" title="Zoom naar jouw route" aria-label="Zoom naar jouw route">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-zoom="in" title="Inzoomen" aria-label="Inzoomen">+</button>
+          <button type="button" class="icon-btn" data-zoom="out" title="Uitzoomen" aria-label="Uitzoomen">−</button>
+          <button type="button" class="icon-btn" data-zoom="reset" title="Hele wereld" aria-label="Reset weergave">↺</button>
+        </div>
+      </div>
+
+      <div class="atlas-stage">
+        <svg id="world-svg" class="world-svg" viewBox="180 110 6040 2944" role="img" aria-label="Interactieve wereldkaart om je reisroute te selecteren">
+          <g id="map-other"></g>
+          <g id="map-countries"></g>
+          <g id="map-routes"></g>
+          <g id="map-pins"></g>
+        </svg>
+        <div id="map-tooltip" class="map-tooltip" hidden></div>
+        <div id="map-hint" class="map-empty-hint">
+          <span>Klik op landen op de kaart om je route te bouwen</span>
+        </div>
+      </div>
+
+      <!-- ROUTE STRIP + INSTANT TRIP MODIFIERS -->
+      <div class="route-dock">
+        <div class="route-dock-head">
+          <div class="route-title-group">
+            <span class="dock-kicker">Jouw reisroute</span>
+            <span id="route-meta" class="route-meta">Nog geen landen gekozen</span>
+          </div>
+          <div class="route-actions">
+            <button type="button" id="btn-share" class="btn-ghost btn-sm" hidden>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>Deel link</span>
+            </button>
+            <button type="button" id="btn-clear-route" class="btn-ghost btn-sm" hidden>Wis route</button>
+          </div>
+        </div>
+
+        <ol id="route-stops" class="route-stops" aria-label="Geselecteerde landen in volgorde"></ol>
+
+        <div class="modifiers-bar">
+          <div class="mod-group">
+            <span class="mod-label">Reisstijl</span>
+            <div class="chip-row" id="style-chips">
+              {% for opt in style_options %}
+              <button type="button" class="toggle-chip" data-style="{{ opt.id }}">{{ opt.label }}</button>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="mod-group mod-group-compact">
+            <label class="mod-label" for="select-month">Vertrekmaand</label>
+            <select id="select-month" class="compact-select">
+              <option value="">Elke maand</option>
+              {% for num, label in months_nl.items() %}
+              <option value="{{ num }}">{{ label | capitalize }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mod-group mod-group-compact">
+            <label class="mod-label" for="select-gezelschap">Gezelschap</label>
+            <select id="select-gezelschap" class="compact-select">
+              <option value="solo">Alleen</option>
+              <option value="koppel">Met z'n tweeën / groep</option>
+              <option value="gezin">Met kinderen</option>
+            </select>
+          </div>
+          <div class="mod-group mod-group-compact">
+            <span class="mod-label">Bagage</span>
+            <button type="button" id="toggle-handbagage" class="toggle-chip toggle-chip-special" aria-pressed="false">Alleen handbagage</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TRIP DOSSIER -->
+<section id="dossier-section" class="dossier-section"{% if not initial_dossier %} hidden{% endif %}>
+  <div class="container">
+    <!-- STICKY SUMMARY RIBBON -->
+    <div class="summary-ribbon" id="summary-ribbon">
+      <div class="summary-stats" id="summary-stats"></div>
+      <div class="summary-tabs" role="tablist" aria-label="Onderdelen van jouw reis">
+        <button type="button" class="tab-btn is-active" data-tab="paklijst" role="tab" aria-selected="true">Paklijst <span class="tab-badge" id="badge-pack">0</span></button>
+        <button type="button" class="tab-btn" data-tab="landen" role="tab" aria-selected="false">Landen &amp; tips <span class="tab-badge" id="badge-countries">0</span></button>
+        <button type="button" class="tab-btn" data-tab="esim" role="tab" aria-selected="false">eSIM-advies</button>
+        <button type="button" class="tab-btn" data-tab="tijdlijn" role="tab" aria-selected="false">Vóór vertrek</button>
+      </div>
+    </div>
+
+    <!-- ROUTE INSIGHTS -->
+    <div id="insights-strip" class="insights-strip"></div>
+
+    <!-- TAB 1: PAKLIJST -->
+    <div class="tab-panel is-active" data-panel="paklijst" role="tabpanel">
+      <div class="pack-toolbar no-print">
+        <div class="pack-progress-wrap">
+          <div class="pack-progress-text">
+            <strong id="pack-progress-label">0 van 0 ingepakt</strong>
+            <span id="pack-progress-pct">0%</span>
+          </div>
+          <div class="progress-track"><div id="pack-progress-bar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="pack-actions">
+          <div class="filter-pills" role="group" aria-label="Filter paklijst">
+            <button type="button" class="filter-pill is-active" data-pack-filter="all">Alles</button>
+            <button type="button" class="filter-pill" data-pack-filter="todo">Nog inpakken</button>
+            <button type="button" class="filter-pill" data-pack-filter="done">Ingepakt</button>
+          </div>
+          <button type="button" id="btn-copy-list" class="btn-outline btn-sm">Kopieer</button>
+          <button type="button" id="btn-print-list" class="btn-primary btn-sm">Print / PDF</button>
+        </div>
+      </div>
+
+      <form id="custom-item-form" class="custom-item-form no-print">
+        <input id="custom-item-input" type="text" placeholder="Eigen item toevoegen… bijv. camera, duikbril, contactlenzen" maxlength="90">
+        <button type="submit" class="btn-outline btn-sm">+ Toevoegen</button>
+      </form>
+
+      <div id="packing-grid" class="packing-grid"></div>
+    </div>
+
+    <!-- TAB 2: LANDEN & TIPS -->
+    <div class="tab-panel" data-panel="landen" role="tabpanel" hidden>
+      <div id="countries-dossier" class="countries-dossier"></div>
+    </div>
+
+    <!-- TAB 3: ESIM ADVIES -->
+    <div class="tab-panel" data-panel="esim" role="tabpanel" hidden>
+      <div class="esim-header-bar">
+        <div>
+          <h2>eSIM-advies voor jouw reis</h2>
+          <p class="muted">Actuele vergelijking via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a>, automatisch afgestemd op je landen en reisduur.</p>
+        </div>
+        <div class="usage-picker" role="group" aria-label="Dataverbruik kiezen">
+          <span class="mod-label">Dataverbruik:</span>
+          <button type="button" class="filter-pill" data-usage="licht">Licht</button>
+          <button type="button" class="filter-pill is-active" data-usage="normaal">Normaal</button>
+          <button type="button" class="filter-pill" data-usage="zwaar">Zwaar</button>
+          <button type="button" class="filter-pill" data-usage="onbeperkt">Onbeperkt</button>
+        </div>
+      </div>
+      <div id="esim-container" class="esim-container">
+        <div class="loading-box">eSIM-prijzen worden opgehaald…</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: VOOR VERTREK TIJDLIJN -->
+    <div class="tab-panel" data-panel="tijdlijn" role="tabpanel" hidden>
+      <div id="timeline-container" class="timeline-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO EDITORIAL & DISCOVERY HUB (ALWAYS VISIBLE FOR USERS & GOOGLEBOT) -->
+<section class="discovery-section no-print">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Populaire bestemmingen</p>
+        <h2>Direct naar de paklijst per land</h2>
+      </div>
+      <a href="/landen" class="text-link">Bekijk alle 230+ landen →</a>
+    </div>
+    <div class="country-tiles">
+      {% for c in popular_countries %}
+      <a class="country-tile" href="/paklijst/{{ c.slug }}">
+        <div class="tile-top">
+          <span class="tile-flag">{{ c.flag }}</span>
+          {% if c.has_map %}
+          <img class="tile-sil" src="/static/maps/{{ c.code | lower }}.svg" alt="" width="44" height="32" loading="lazy">
+          {% endif %}
+        </div>
+        <strong class="tile-name">{{ c.name }}</strong>
+        <span class="tile-meta">{% if c.eu_roaming %}EU-roaming{% else %}eSIM aanbevolen{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="discovery-section discovery-tinted no-print">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Kant-en-klare rondreizen</p>
+        <h2>Populaire meerlanden-routes</h2>
+      </div>
+    </div>
+    <div class="route-cards-grid">
+      {% for r in curated_routes %}
+      <a class="route-card" href="/route/{{ r.slug }}">
+        <div class="route-card-stops">
+          {% for code, days in r.stops %}
+          <span class="mini-stop">{{ code }} <em>{{ days }}d</em></span>{% if not loop.last %}<span class="mini-arrow">→</span>{% endif %}
+          {% endfor %}
+        </div>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.tagline }}</p>
+        <span class="route-card-cta">Bekijk paklijst, tips &amp; eSIM →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="discovery-section no-print">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Paklijst op type reis</p>
+        <h2>Inpakken per reisstijl</h2>
+      </div>
+    </div>
+    <div class="style-cards-grid">
+      {% for st in packing_styles %}
+      <a class="style-card" href="/paklijst/stijl/{{ st.slug }}">
+        <h3>{{ st.name }}</h3>
+        <p>{{ st.intro }}</p>
+        <span class="route-card-cta">Open checklist →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

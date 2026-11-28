@@ -1,0 +1,2433 @@
+{
+ "popular": [
+  "TR",
+  "US",
+  "GB",
+  "TH",
+  "ID",
+  "JP",
+  "MA",
+  "EG",
+  "CH",
+  "ZA",
+  "CW",
+  "AU",
+  "CA",
+  "VN",
+  "AE",
+  "MX"
+ ],
+ "countries": [
+  {
+   "code": "AF",
+   "code3": "AFG",
+   "name": "Afghanistan",
+   "name_en": "Afghanistan",
+   "slug": "afghanistan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AX",
+   "code3": "ALA",
+   "name": "Åland",
+   "name_en": "Åland Islands",
+   "slug": "aland",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "AL",
+   "code3": "ALB",
+   "name": "Albanië",
+   "name_en": "Albania",
+   "slug": "albanie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "DZ",
+   "code3": "DZA",
+   "name": "Algerije",
+   "name_en": "Algeria",
+   "slug": "algerije",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AS",
+   "code3": "ASM",
+   "name": "Amerikaans-Samoa",
+   "name_en": "American Samoa",
+   "slug": "amerikaans-samoa",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "VI",
+   "code3": "VIR",
+   "name": "Amerikaanse Maagdeneilanden",
+   "name_en": "U.S. Virgin Islands",
+   "slug": "amerikaanse-maagdeneilanden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "AD",
+   "code3": "AND",
+   "name": "Andorra",
+   "name_en": "Andorra",
+   "slug": "andorra",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AO",
+   "code3": "AGO",
+   "name": "Angola",
+   "name_en": "Angola",
+   "slug": "angola",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AI",
+   "code3": "AIA",
+   "name": "Anguilla",
+   "name_en": "Anguilla",
+   "slug": "anguilla",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AG",
+   "code3": "ATG",
+   "name": "Antigua en Barbuda",
+   "name_en": "Antigua & Barbuda",
+   "slug": "antigua-en-barbuda",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AR",
+   "code3": "ARG",
+   "name": "Argentinië",
+   "name_en": "Argentina",
+   "slug": "argentinie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AM",
+   "code3": "ARM",
+   "name": "Armenië",
+   "name_en": "Armenia",
+   "slug": "armenie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AW",
+   "code3": "ABW",
+   "name": "Aruba",
+   "name_en": "Aruba",
+   "slug": "aruba",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AU",
+   "code3": "AUS",
+   "name": "Australië",
+   "name_en": "Australia",
+   "slug": "australie",
+   "aliases": [
+    "Sydney",
+    "Melbourne"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "AZ",
+   "code3": "AZE",
+   "name": "Azerbeidzjan",
+   "name_en": "Azerbaijan",
+   "slug": "azerbeidzjan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BS",
+   "code3": "BHS",
+   "name": "Bahama’s",
+   "name_en": "Bahamas",
+   "slug": "bahamas",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "BH",
+   "code3": "BHR",
+   "name": "Bahrein",
+   "name_en": "Bahrain",
+   "slug": "bahrein",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BD",
+   "code3": "BGD",
+   "name": "Bangladesh",
+   "name_en": "Bangladesh",
+   "slug": "bangladesh",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BB",
+   "code3": "BRB",
+   "name": "Barbados",
+   "name_en": "Barbados",
+   "slug": "barbados",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BY",
+   "code3": "BLR",
+   "name": "Belarus",
+   "name_en": "Belarus",
+   "slug": "belarus",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BE",
+   "code3": "BEL",
+   "name": "België",
+   "name_en": "Belgium",
+   "slug": "belgie",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "BZ",
+   "code3": "BLZ",
+   "name": "Belize",
+   "name_en": "Belize",
+   "slug": "belize",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BJ",
+   "code3": "BEN",
+   "name": "Benin",
+   "name_en": "Benin",
+   "slug": "benin",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BM",
+   "code3": "BMU",
+   "name": "Bermuda",
+   "name_en": "Bermuda",
+   "slug": "bermuda",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BT",
+   "code3": "BTN",
+   "name": "Bhutan",
+   "name_en": "Bhutan",
+   "slug": "bhutan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BO",
+   "code3": "BOL",
+   "name": "Bolivia",
+   "name_en": "Bolivia",
+   "slug": "bolivia",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BA",
+   "code3": "BIH",
+   "name": "Bosnië en Herzegovina",
+   "name_en": "Bosnia & Herzegovina",
+   "slug": "bosnie-en-herzegovina",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BW",
+   "code3": "BWA",
+   "name": "Botswana",
+   "name_en": "Botswana",
+   "slug": "botswana",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BR",
+   "code3": "BRA",
+   "name": "Brazilië",
+   "name_en": "Brazil",
+   "slug": "brazilie",
+   "aliases": [
+    "Rio de Janeiro"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "VG",
+   "code3": "VGB",
+   "name": "Britse Maagdeneilanden",
+   "name_en": "British Virgin Islands",
+   "slug": "britse-maagdeneilanden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "BN",
+   "code3": "BRN",
+   "name": "Brunei",
+   "name_en": "Brunei",
+   "slug": "brunei",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BG",
+   "code3": "BGR",
+   "name": "Bulgarije",
+   "name_en": "Bulgaria",
+   "slug": "bulgarije",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "BF",
+   "code3": "BFA",
+   "name": "Burkina Faso",
+   "name_en": "Burkina Faso",
+   "slug": "burkina-faso",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BI",
+   "code3": "BDI",
+   "name": "Burundi",
+   "name_en": "Burundi",
+   "slug": "burundi",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KH",
+   "code3": "KHM",
+   "name": "Cambodja",
+   "name_en": "Cambodia",
+   "slug": "cambodja",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "CA",
+   "code3": "CAN",
+   "name": "Canada",
+   "name_en": "Canada",
+   "slug": "canada",
+   "aliases": [
+    "Vancouver",
+    "Toronto"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "BQ",
+   "code3": "BES",
+   "name": "Caribisch Nederland",
+   "name_en": "Caribbean Netherlands",
+   "slug": "caribisch-nederland",
+   "aliases": [
+    "Bonaire",
+    "Saba",
+    "Sint Eustatius",
+    "Caribisch Nederland"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "CF",
+   "code3": "CAF",
+   "name": "Centraal-Afrikaanse Republiek",
+   "name_en": "Central African Republic",
+   "slug": "centraal-afrikaanse-republiek",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "CL",
+   "code3": "CHL",
+   "name": "Chili",
+   "name_en": "Chile",
+   "slug": "chili",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "CN",
+   "code3": "CHN",
+   "name": "China",
+   "name_en": "China",
+   "slug": "china",
+   "aliases": [
+    "Peking",
+    "Beijing",
+    "Shanghai"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "CO",
+   "code3": "COL",
+   "name": "Colombia",
+   "name_en": "Colombia",
+   "slug": "colombia",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KM",
+   "code3": "COM",
+   "name": "Comoren",
+   "name_en": "Comoros",
+   "slug": "comoren",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "CG",
+   "code3": "COG",
+   "name": "Congo-Brazzaville",
+   "name_en": "Congo - Brazzaville",
+   "slug": "congo-brazzaville",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "CD",
+   "code3": "COD",
+   "name": "Congo-Kinshasa",
+   "name_en": "Congo - Kinshasa",
+   "slug": "congo-kinshasa",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "CK",
+   "code3": "COK",
+   "name": "Cookeilanden",
+   "name_en": "Cook Islands",
+   "slug": "cookeilanden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "CR",
+   "code3": "CRI",
+   "name": "Costa Rica",
+   "name_en": "Costa Rica",
+   "slug": "costa-rica",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "CU",
+   "code3": "CUB",
+   "name": "Cuba",
+   "name_en": "Cuba",
+   "slug": "cuba",
+   "aliases": [
+    "Havana"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "CW",
+   "code3": "CUW",
+   "name": "Curaçao",
+   "name_en": "Curaçao",
+   "slug": "curacao",
+   "aliases": [
+    "Curacao",
+    "Willemstad"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "CY",
+   "code3": "CYP",
+   "name": "Cyprus",
+   "name_en": "Cyprus",
+   "slug": "cyprus",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "DK",
+   "code3": "DNK",
+   "name": "Denemarken",
+   "name_en": "Denmark",
+   "slug": "denemarken",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "DJ",
+   "code3": "DJI",
+   "name": "Djibouti",
+   "name_en": "Djibouti",
+   "slug": "djibouti",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "DM",
+   "code3": "DMA",
+   "name": "Dominica",
+   "name_en": "Dominica",
+   "slug": "dominica",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "DO",
+   "code3": "DOM",
+   "name": "Dominicaanse Republiek",
+   "name_en": "Dominican Republic",
+   "slug": "dominicaanse-republiek",
+   "aliases": [
+    "Dominicaanse Republiek",
+    "Punta Cana"
+   ],
+   "eu_roaming": false,
+   "article": "de",
+   "places": [
+    "Punta Cana"
+   ]
+  },
+  {
+   "code": "DE",
+   "code3": "DEU",
+   "name": "Duitsland",
+   "name_en": "Germany",
+   "slug": "duitsland",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "EC",
+   "code3": "ECU",
+   "name": "Ecuador",
+   "name_en": "Ecuador",
+   "slug": "ecuador",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "EG",
+   "code3": "EGY",
+   "name": "Egypte",
+   "name_en": "Egypt",
+   "slug": "egypte",
+   "aliases": [
+    "Hurghada",
+    "Sharm el Sheikh",
+    "Caïro"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Hurghada",
+    "Sharm el Sheikh",
+    "Caïro"
+   ]
+  },
+  {
+   "code": "SV",
+   "code3": "SLV",
+   "name": "El Salvador",
+   "name_en": "El Salvador",
+   "slug": "el-salvador",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GQ",
+   "code3": "GNQ",
+   "name": "Equatoriaal-Guinea",
+   "name_en": "Equatorial Guinea",
+   "slug": "equatoriaal-guinea",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "ER",
+   "code3": "ERI",
+   "name": "Eritrea",
+   "name_en": "Eritrea",
+   "slug": "eritrea",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "EE",
+   "code3": "EST",
+   "name": "Estland",
+   "name_en": "Estonia",
+   "slug": "estland",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "SZ",
+   "code3": "SWZ",
+   "name": "Eswatini",
+   "name_en": "Eswatini",
+   "slug": "eswatini",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "ET",
+   "code3": "ETH",
+   "name": "Ethiopië",
+   "name_en": "Ethiopia",
+   "slug": "ethiopie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "FO",
+   "code3": "FRO",
+   "name": "Faeröer",
+   "name_en": "Faroe Islands",
+   "slug": "faeroer",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "FK",
+   "code3": "FLK",
+   "name": "Falklandeilanden",
+   "name_en": "Falkland Islands",
+   "slug": "falklandeilanden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "FJ",
+   "code3": "FJI",
+   "name": "Fiji",
+   "name_en": "Fiji",
+   "slug": "fiji",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "PH",
+   "code3": "PHL",
+   "name": "Filipijnen",
+   "name_en": "Philippines",
+   "slug": "filipijnen",
+   "aliases": [
+    "Filipijnen",
+    "Manilla"
+   ],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "FI",
+   "code3": "FIN",
+   "name": "Finland",
+   "name_en": "Finland",
+   "slug": "finland",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "FR",
+   "code3": "FRA",
+   "name": "Frankrijk",
+   "name_en": "France",
+   "slug": "frankrijk",
+   "aliases": [
+    "Parijs"
+   ],
+   "eu_roaming": true
+  },
+  {
+   "code": "GF",
+   "code3": "GUF",
+   "name": "Frans-Guyana",
+   "name_en": "French Guiana",
+   "slug": "frans-guyana",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "PF",
+   "code3": "PYF",
+   "name": "Frans-Polynesië",
+   "name_en": "French Polynesia",
+   "slug": "frans-polynesie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GA",
+   "code3": "GAB",
+   "name": "Gabon",
+   "name_en": "Gabon",
+   "slug": "gabon",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GM",
+   "code3": "GMB",
+   "name": "Gambia",
+   "name_en": "Gambia",
+   "slug": "gambia",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GE",
+   "code3": "GEO",
+   "name": "Georgië",
+   "name_en": "Georgia",
+   "slug": "georgie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GH",
+   "code3": "GHA",
+   "name": "Ghana",
+   "name_en": "Ghana",
+   "slug": "ghana",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GI",
+   "code3": "GIB",
+   "name": "Gibraltar",
+   "name_en": "Gibraltar",
+   "slug": "gibraltar",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GD",
+   "code3": "GRD",
+   "name": "Grenada",
+   "name_en": "Grenada",
+   "slug": "grenada",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GR",
+   "code3": "GRC",
+   "name": "Griekenland",
+   "name_en": "Greece",
+   "slug": "griekenland",
+   "aliases": [
+    "Kreta",
+    "Rhodos",
+    "Kos",
+    "Athene"
+   ],
+   "eu_roaming": true,
+   "places": [
+    "Kreta",
+    "Rhodos",
+    "Kos"
+   ]
+  },
+  {
+   "code": "GL",
+   "code3": "GRL",
+   "name": "Groenland",
+   "name_en": "Greenland",
+   "slug": "groenland",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GP",
+   "code3": "GLP",
+   "name": "Guadeloupe",
+   "name_en": "Guadeloupe",
+   "slug": "guadeloupe",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "GU",
+   "code3": "GUM",
+   "name": "Guam",
+   "name_en": "Guam",
+   "slug": "guam",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GT",
+   "code3": "GTM",
+   "name": "Guatemala",
+   "name_en": "Guatemala",
+   "slug": "guatemala",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GG",
+   "code3": "GGY",
+   "name": "Guernsey",
+   "name_en": "Guernsey",
+   "slug": "guernsey",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GN",
+   "code3": "GIN",
+   "name": "Guinee",
+   "name_en": "Guinea",
+   "slug": "guinee",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GW",
+   "code3": "GNB",
+   "name": "Guinee-Bissau",
+   "name_en": "Guinea-Bissau",
+   "slug": "guinee-bissau",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GY",
+   "code3": "GUY",
+   "name": "Guyana",
+   "name_en": "Guyana",
+   "slug": "guyana",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "HT",
+   "code3": "HTI",
+   "name": "Haïti",
+   "name_en": "Haiti",
+   "slug": "haiti",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "HN",
+   "code3": "HND",
+   "name": "Honduras",
+   "name_en": "Honduras",
+   "slug": "honduras",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "HU",
+   "code3": "HUN",
+   "name": "Hongarije",
+   "name_en": "Hungary",
+   "slug": "hongarije",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "HK",
+   "code3": "HKG",
+   "name": "Hongkong",
+   "name_en": "Hong Kong SAR China",
+   "slug": "hongkong",
+   "aliases": [
+    "Hong Kong"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "IE",
+   "code3": "IRL",
+   "name": "Ierland",
+   "name_en": "Ireland",
+   "slug": "ierland",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "IS",
+   "code3": "ISL",
+   "name": "IJsland",
+   "name_en": "Iceland",
+   "slug": "ijsland",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "IN",
+   "code3": "IND",
+   "name": "India",
+   "name_en": "India",
+   "slug": "india",
+   "aliases": [
+    "Goa",
+    "Delhi"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Goa",
+    "Delhi"
+   ]
+  },
+  {
+   "code": "ID",
+   "code3": "IDN",
+   "name": "Indonesië",
+   "name_en": "Indonesia",
+   "slug": "indonesie",
+   "aliases": [
+    "Bali",
+    "Lombok",
+    "Java",
+    "Jakarta"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Bali",
+    "Lombok",
+    "Java"
+   ]
+  },
+  {
+   "code": "IQ",
+   "code3": "IRQ",
+   "name": "Irak",
+   "name_en": "Iraq",
+   "slug": "irak",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "IR",
+   "code3": "IRN",
+   "name": "Iran",
+   "name_en": "Iran",
+   "slug": "iran",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "IM",
+   "code3": "IMN",
+   "name": "Isle of Man",
+   "name_en": "Isle of Man",
+   "slug": "isle-of-man",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "IL",
+   "code3": "ISR",
+   "name": "Israël",
+   "name_en": "Israel",
+   "slug": "israel",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "IT",
+   "code3": "ITA",
+   "name": "Italië",
+   "name_en": "Italy",
+   "slug": "italie",
+   "aliases": [
+    "Sicilië",
+    "Sardinië",
+    "Rome"
+   ],
+   "eu_roaming": true,
+   "places": [
+    "Sicilië",
+    "Sardinië"
+   ]
+  },
+  {
+   "code": "CI",
+   "code3": "CIV",
+   "name": "Ivoorkust",
+   "name_en": "Côte d’Ivoire",
+   "slug": "ivoorkust",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "JM",
+   "code3": "JAM",
+   "name": "Jamaica",
+   "name_en": "Jamaica",
+   "slug": "jamaica",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "JP",
+   "code3": "JPN",
+   "name": "Japan",
+   "name_en": "Japan",
+   "slug": "japan",
+   "aliases": [
+    "Tokio",
+    "Tokyo",
+    "Osaka",
+    "Kyoto"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Tokio",
+    "Osaka",
+    "Kyoto"
+   ]
+  },
+  {
+   "code": "YE",
+   "code3": "YEM",
+   "name": "Jemen",
+   "name_en": "Yemen",
+   "slug": "jemen",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "JE",
+   "code3": "JEY",
+   "name": "Jersey",
+   "name_en": "Jersey",
+   "slug": "jersey",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "JO",
+   "code3": "JOR",
+   "name": "Jordanië",
+   "name_en": "Jordan",
+   "slug": "jordanie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KY",
+   "code3": "CYM",
+   "name": "Kaaimaneilanden",
+   "name_en": "Cayman Islands",
+   "slug": "kaaimaneilanden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "CV",
+   "code3": "CPV",
+   "name": "Kaapverdië",
+   "name_en": "Cape Verde",
+   "slug": "kaapverdie",
+   "aliases": [
+    "Kaapverdische Eilanden",
+    "Sal",
+    "Boa Vista"
+   ],
+   "eu_roaming": false,
+   "also": [
+    "de Kaapverdische Eilanden"
+   ],
+   "places": [
+    "Sal",
+    "Boa Vista"
+   ]
+  },
+  {
+   "code": "CM",
+   "code3": "CMR",
+   "name": "Kameroen",
+   "name_en": "Cameroon",
+   "slug": "kameroen",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KZ",
+   "code3": "KAZ",
+   "name": "Kazachstan",
+   "name_en": "Kazakhstan",
+   "slug": "kazachstan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KE",
+   "code3": "KEN",
+   "name": "Kenia",
+   "name_en": "Kenya",
+   "slug": "kenia",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KG",
+   "code3": "KGZ",
+   "name": "Kirgizië",
+   "name_en": "Kyrgyzstan",
+   "slug": "kirgizie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KI",
+   "code3": "KIR",
+   "name": "Kiribati",
+   "name_en": "Kiribati",
+   "slug": "kiribati",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KW",
+   "code3": "KWT",
+   "name": "Koeweit",
+   "name_en": "Kuwait",
+   "slug": "koeweit",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "XK",
+   "code3": "XKX",
+   "name": "Kosovo",
+   "name_en": "Kosovo",
+   "slug": "kosovo",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "HR",
+   "code3": "HRV",
+   "name": "Kroatië",
+   "name_en": "Croatia",
+   "slug": "kroatie",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "LA",
+   "code3": "LAO",
+   "name": "Laos",
+   "name_en": "Laos",
+   "slug": "laos",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "LS",
+   "code3": "LSO",
+   "name": "Lesotho",
+   "name_en": "Lesotho",
+   "slug": "lesotho",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "LV",
+   "code3": "LVA",
+   "name": "Letland",
+   "name_en": "Latvia",
+   "slug": "letland",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "LB",
+   "code3": "LBN",
+   "name": "Libanon",
+   "name_en": "Lebanon",
+   "slug": "libanon",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "LR",
+   "code3": "LBR",
+   "name": "Liberia",
+   "name_en": "Liberia",
+   "slug": "liberia",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "LY",
+   "code3": "LBY",
+   "name": "Libië",
+   "name_en": "Libya",
+   "slug": "libie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "LI",
+   "code3": "LIE",
+   "name": "Liechtenstein",
+   "name_en": "Liechtenstein",
+   "slug": "liechtenstein",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "LT",
+   "code3": "LTU",
+   "name": "Litouwen",
+   "name_en": "Lithuania",
+   "slug": "litouwen",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "LU",
+   "code3": "LUX",
+   "name": "Luxemburg",
+   "name_en": "Luxembourg",
+   "slug": "luxemburg",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "MO",
+   "code3": "MAC",
+   "name": "Macau",
+   "name_en": "Macao SAR China",
+   "slug": "macau",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MG",
+   "code3": "MDG",
+   "name": "Madagaskar",
+   "name_en": "Madagascar",
+   "slug": "madagaskar",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MW",
+   "code3": "MWI",
+   "name": "Malawi",
+   "name_en": "Malawi",
+   "slug": "malawi",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MV",
+   "code3": "MDV",
+   "name": "Maldiven",
+   "name_en": "Maldives",
+   "slug": "maldiven",
+   "aliases": [
+    "Maldiven"
+   ],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "MY",
+   "code3": "MYS",
+   "name": "Maleisië",
+   "name_en": "Malaysia",
+   "slug": "maleisie",
+   "aliases": [
+    "Kuala Lumpur",
+    "Langkawi",
+    "Borneo"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Kuala Lumpur",
+    "Langkawi"
+   ]
+  },
+  {
+   "code": "ML",
+   "code3": "MLI",
+   "name": "Mali",
+   "name_en": "Mali",
+   "slug": "mali",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MT",
+   "code3": "MLT",
+   "name": "Malta",
+   "name_en": "Malta",
+   "slug": "malta",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "MA",
+   "code3": "MAR",
+   "name": "Marokko",
+   "name_en": "Morocco",
+   "slug": "marokko",
+   "aliases": [
+    "Marrakech",
+    "Agadir"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Marrakech",
+    "Agadir"
+   ]
+  },
+  {
+   "code": "MH",
+   "code3": "MHL",
+   "name": "Marshalleilanden",
+   "name_en": "Marshall Islands",
+   "slug": "marshalleilanden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "MQ",
+   "code3": "MTQ",
+   "name": "Martinique",
+   "name_en": "Martinique",
+   "slug": "martinique",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "MR",
+   "code3": "MRT",
+   "name": "Mauritanië",
+   "name_en": "Mauritania",
+   "slug": "mauritanie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MU",
+   "code3": "MUS",
+   "name": "Mauritius",
+   "name_en": "Mauritius",
+   "slug": "mauritius",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "YT",
+   "code3": "MYT",
+   "name": "Mayotte",
+   "name_en": "Mayotte",
+   "slug": "mayotte",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "MX",
+   "code3": "MEX",
+   "name": "Mexico",
+   "name_en": "Mexico",
+   "slug": "mexico",
+   "aliases": [
+    "Cancun",
+    "Cancún",
+    "Yucatán"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Cancún",
+    "Yucatán"
+   ]
+  },
+  {
+   "code": "FM",
+   "code3": "FSM",
+   "name": "Micronesia",
+   "name_en": "Micronesia",
+   "slug": "micronesia",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MD",
+   "code3": "MDA",
+   "name": "Moldavië",
+   "name_en": "Moldova",
+   "slug": "moldavie",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "MC",
+   "code3": "MCO",
+   "name": "Monaco",
+   "name_en": "Monaco",
+   "slug": "monaco",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MN",
+   "code3": "MNG",
+   "name": "Mongolië",
+   "name_en": "Mongolia",
+   "slug": "mongolie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "ME",
+   "code3": "MNE",
+   "name": "Montenegro",
+   "name_en": "Montenegro",
+   "slug": "montenegro",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MS",
+   "code3": "MSR",
+   "name": "Montserrat",
+   "name_en": "Montserrat",
+   "slug": "montserrat",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MZ",
+   "code3": "MOZ",
+   "name": "Mozambique",
+   "name_en": "Mozambique",
+   "slug": "mozambique",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MM",
+   "code3": "MMR",
+   "name": "Myanmar",
+   "name_en": "Myanmar (Burma)",
+   "slug": "myanmar",
+   "aliases": [
+    "Birma"
+   ],
+   "eu_roaming": false,
+   "also": [
+    "Birma"
+   ]
+  },
+  {
+   "code": "NA",
+   "code3": "NAM",
+   "name": "Namibië",
+   "name_en": "Namibia",
+   "slug": "namibie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "NR",
+   "code3": "NRU",
+   "name": "Nauru",
+   "name_en": "Nauru",
+   "slug": "nauru",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "NL",
+   "code3": "NLD",
+   "name": "Nederland",
+   "name_en": "Netherlands",
+   "slug": "nederland",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "NP",
+   "code3": "NPL",
+   "name": "Nepal",
+   "name_en": "Nepal",
+   "slug": "nepal",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "NI",
+   "code3": "NIC",
+   "name": "Nicaragua",
+   "name_en": "Nicaragua",
+   "slug": "nicaragua",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "NC",
+   "code3": "NCL",
+   "name": "Nieuw-Caledonië",
+   "name_en": "New Caledonia",
+   "slug": "nieuw-caledonie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "NZ",
+   "code3": "NZL",
+   "name": "Nieuw-Zeeland",
+   "name_en": "New Zealand",
+   "slug": "nieuw-zeeland",
+   "aliases": [
+    "Nieuw Zeeland"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "NE",
+   "code3": "NER",
+   "name": "Niger",
+   "name_en": "Niger",
+   "slug": "niger",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "NG",
+   "code3": "NGA",
+   "name": "Nigeria",
+   "name_en": "Nigeria",
+   "slug": "nigeria",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "NU",
+   "code3": "NIU",
+   "name": "Niue",
+   "name_en": "Niue",
+   "slug": "niue",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KP",
+   "code3": "PRK",
+   "name": "Noord-Korea",
+   "name_en": "North Korea",
+   "slug": "noord-korea",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MK",
+   "code3": "MKD",
+   "name": "Noord-Macedonië",
+   "name_en": "North Macedonia",
+   "slug": "noord-macedonie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MP",
+   "code3": "MNP",
+   "name": "Noordelijke Marianen",
+   "name_en": "Northern Mariana Islands",
+   "slug": "noordelijke-marianen",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "NO",
+   "code3": "NOR",
+   "name": "Noorwegen",
+   "name_en": "Norway",
+   "slug": "noorwegen",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "UG",
+   "code3": "UGA",
+   "name": "Oeganda",
+   "name_en": "Uganda",
+   "slug": "oeganda",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "UA",
+   "code3": "UKR",
+   "name": "Oekraïne",
+   "name_en": "Ukraine",
+   "slug": "oekraine",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "UZ",
+   "code3": "UZB",
+   "name": "Oezbekistan",
+   "name_en": "Uzbekistan",
+   "slug": "oezbekistan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "OM",
+   "code3": "OMN",
+   "name": "Oman",
+   "name_en": "Oman",
+   "slug": "oman",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "TL",
+   "code3": "TLS",
+   "name": "Oost-Timor",
+   "name_en": "Timor-Leste",
+   "slug": "oost-timor",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "AT",
+   "code3": "AUT",
+   "name": "Oostenrijk",
+   "name_en": "Austria",
+   "slug": "oostenrijk",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "PK",
+   "code3": "PAK",
+   "name": "Pakistan",
+   "name_en": "Pakistan",
+   "slug": "pakistan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "PW",
+   "code3": "PLW",
+   "name": "Palau",
+   "name_en": "Palau",
+   "slug": "palau",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "PS",
+   "code3": "PSE",
+   "name": "Palestijnse gebieden",
+   "name_en": "Palestinian Territories",
+   "slug": "palestijnse-gebieden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "PA",
+   "code3": "PAN",
+   "name": "Panama",
+   "name_en": "Panama",
+   "slug": "panama",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "PG",
+   "code3": "PNG",
+   "name": "Papoea-Nieuw-Guinea",
+   "name_en": "Papua New Guinea",
+   "slug": "papoea-nieuw-guinea",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "PY",
+   "code3": "PRY",
+   "name": "Paraguay",
+   "name_en": "Paraguay",
+   "slug": "paraguay",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "PE",
+   "code3": "PER",
+   "name": "Peru",
+   "name_en": "Peru",
+   "slug": "peru",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "PL",
+   "code3": "POL",
+   "name": "Polen",
+   "name_en": "Poland",
+   "slug": "polen",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "PT",
+   "code3": "PRT",
+   "name": "Portugal",
+   "name_en": "Portugal",
+   "slug": "portugal",
+   "aliases": [
+    "Madeira",
+    "Azoren",
+    "Algarve",
+    "Lissabon"
+   ],
+   "eu_roaming": true,
+   "places": [
+    "Madeira",
+    "de Azoren",
+    "de Algarve"
+   ]
+  },
+  {
+   "code": "PR",
+   "code3": "PRI",
+   "name": "Puerto Rico",
+   "name_en": "Puerto Rico",
+   "slug": "puerto-rico",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "QA",
+   "code3": "QAT",
+   "name": "Qatar",
+   "name_en": "Qatar",
+   "slug": "qatar",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "RE",
+   "code3": "REU",
+   "name": "Réunion",
+   "name_en": "Réunion",
+   "slug": "reunion",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "RO",
+   "code3": "ROU",
+   "name": "Roemenië",
+   "name_en": "Romania",
+   "slug": "roemenie",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "RU",
+   "code3": "RUS",
+   "name": "Rusland",
+   "name_en": "Russia",
+   "slug": "rusland",
+   "aliases": [
+    "Russische Federatie"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "RW",
+   "code3": "RWA",
+   "name": "Rwanda",
+   "name_en": "Rwanda",
+   "slug": "rwanda",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "BL",
+   "code3": "BLM",
+   "name": "Saint-Barthélemy",
+   "name_en": "St. Barthélemy",
+   "slug": "saint-barthelemy",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "KN",
+   "code3": "KNA",
+   "name": "Saint Kitts en Nevis",
+   "name_en": "St. Kitts & Nevis",
+   "slug": "saint-kitts-en-nevis",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "LC",
+   "code3": "LCA",
+   "name": "Saint Lucia",
+   "name_en": "St. Lucia",
+   "slug": "saint-lucia",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "MF",
+   "code3": "MAF",
+   "name": "Saint-Martin",
+   "name_en": "St. Martin",
+   "slug": "saint-martin",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "PM",
+   "code3": "SPM",
+   "name": "Saint-Pierre en Miquelon",
+   "name_en": "St. Pierre & Miquelon",
+   "slug": "saint-pierre-en-miquelon",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "VC",
+   "code3": "VCT",
+   "name": "Saint Vincent en de Grenadines",
+   "name_en": "St. Vincent & Grenadines",
+   "slug": "saint-vincent-en-de-grenadines",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SB",
+   "code3": "SLB",
+   "name": "Salomonseilanden",
+   "name_en": "Solomon Islands",
+   "slug": "salomonseilanden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "WS",
+   "code3": "WSM",
+   "name": "Samoa",
+   "name_en": "Samoa",
+   "slug": "samoa",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SM",
+   "code3": "SMR",
+   "name": "San Marino",
+   "name_en": "San Marino",
+   "slug": "san-marino",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "ST",
+   "code3": "STP",
+   "name": "Sao Tomé en Principe",
+   "name_en": "São Tomé & Príncipe",
+   "slug": "sao-tome-en-principe",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SA",
+   "code3": "SAU",
+   "name": "Saoedi-Arabië",
+   "name_en": "Saudi Arabia",
+   "slug": "saoedi-arabie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SN",
+   "code3": "SEN",
+   "name": "Senegal",
+   "name_en": "Senegal",
+   "slug": "senegal",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "RS",
+   "code3": "SRB",
+   "name": "Servië",
+   "name_en": "Serbia",
+   "slug": "servie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SC",
+   "code3": "SYC",
+   "name": "Seychellen",
+   "name_en": "Seychelles",
+   "slug": "seychellen",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "SL",
+   "code3": "SLE",
+   "name": "Sierra Leone",
+   "name_en": "Sierra Leone",
+   "slug": "sierra-leone",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SG",
+   "code3": "SGP",
+   "name": "Singapore",
+   "name_en": "Singapore",
+   "slug": "singapore",
+   "aliases": [
+    "Singapore stad"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "SH",
+   "code3": "SHN",
+   "name": "Sint-Helena",
+   "name_en": "St. Helena",
+   "slug": "sint-helena",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SX",
+   "code3": "SXM",
+   "name": "Sint-Maarten",
+   "name_en": "Sint Maarten",
+   "slug": "sint-maarten",
+   "aliases": [
+    "Sint Maarten",
+    "St. Maarten"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "SI",
+   "code3": "SVN",
+   "name": "Slovenië",
+   "name_en": "Slovenia",
+   "slug": "slovenie",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "SK",
+   "code3": "SVK",
+   "name": "Slowakije",
+   "name_en": "Slovakia",
+   "slug": "slowakije",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "SD",
+   "code3": "SDN",
+   "name": "Soedan",
+   "name_en": "Sudan",
+   "slug": "soedan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SO",
+   "code3": "SOM",
+   "name": "Somalië",
+   "name_en": "Somalia",
+   "slug": "somalie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "ES",
+   "code3": "ESP",
+   "name": "Spanje",
+   "name_en": "Spain",
+   "slug": "spanje",
+   "aliases": [
+    "Canarische Eilanden",
+    "Tenerife",
+    "Gran Canaria",
+    "Mallorca",
+    "Ibiza",
+    "Barcelona"
+   ],
+   "eu_roaming": true,
+   "places": [
+    "de Canarische Eilanden",
+    "Mallorca",
+    "Ibiza"
+   ]
+  },
+  {
+   "code": "LK",
+   "code3": "LKA",
+   "name": "Sri Lanka",
+   "name_en": "Sri Lanka",
+   "slug": "sri-lanka",
+   "aliases": [
+    "Ceylon"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "SR",
+   "code3": "SUR",
+   "name": "Suriname",
+   "name_en": "Suriname",
+   "slug": "suriname",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SY",
+   "code3": "SYR",
+   "name": "Syrië",
+   "name_en": "Syria",
+   "slug": "syrie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "TJ",
+   "code3": "TJK",
+   "name": "Tadzjikistan",
+   "name_en": "Tajikistan",
+   "slug": "tadzjikistan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "TW",
+   "code3": "TWN",
+   "name": "Taiwan",
+   "name_en": "Taiwan",
+   "slug": "taiwan",
+   "aliases": [
+    "Taipei"
+   ],
+   "eu_roaming": false
+  },
+  {
+   "code": "TZ",
+   "code3": "TZA",
+   "name": "Tanzania",
+   "name_en": "Tanzania",
+   "slug": "tanzania",
+   "aliases": [
+    "Zanzibar"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Zanzibar"
+   ]
+  },
+  {
+   "code": "TH",
+   "code3": "THA",
+   "name": "Thailand",
+   "name_en": "Thailand",
+   "slug": "thailand",
+   "aliases": [
+    "Phuket",
+    "Bangkok",
+    "Koh Samui"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Bangkok",
+    "Phuket",
+    "Koh Samui"
+   ]
+  },
+  {
+   "code": "TG",
+   "code3": "TGO",
+   "name": "Togo",
+   "name_en": "Togo",
+   "slug": "togo",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "TO",
+   "code3": "TON",
+   "name": "Tonga",
+   "name_en": "Tonga",
+   "slug": "tonga",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "TT",
+   "code3": "TTO",
+   "name": "Trinidad en Tobago",
+   "name_en": "Trinidad & Tobago",
+   "slug": "trinidad-en-tobago",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "TD",
+   "code3": "TCD",
+   "name": "Tsjaad",
+   "name_en": "Chad",
+   "slug": "tsjaad",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "CZ",
+   "code3": "CZE",
+   "name": "Tsjechië",
+   "name_en": "Czechia",
+   "slug": "tsjechie",
+   "aliases": [
+    "Tsjechische Republiek",
+    "Praag"
+   ],
+   "eu_roaming": true
+  },
+  {
+   "code": "TN",
+   "code3": "TUN",
+   "name": "Tunesië",
+   "name_en": "Tunisia",
+   "slug": "tunesie",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "TR",
+   "code3": "TUR",
+   "name": "Turkije",
+   "name_en": "Türkiye",
+   "slug": "turkije",
+   "aliases": [
+    "Turkiye",
+    "Türkiye",
+    "Istanbul",
+    "Antalya",
+    "Bodrum"
+   ],
+   "eu_roaming": false,
+   "also": [
+    "Türkiye"
+   ],
+   "places": [
+    "Istanbul",
+    "Antalya",
+    "Bodrum"
+   ]
+  },
+  {
+   "code": "TM",
+   "code3": "TKM",
+   "name": "Turkmenistan",
+   "name_en": "Turkmenistan",
+   "slug": "turkmenistan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "TC",
+   "code3": "TCA",
+   "name": "Turks- en Caicoseilanden",
+   "name_en": "Turks & Caicos Islands",
+   "slug": "turks-en-caicoseilanden",
+   "aliases": [],
+   "eu_roaming": false,
+   "article": "de"
+  },
+  {
+   "code": "TV",
+   "code3": "TUV",
+   "name": "Tuvalu",
+   "name_en": "Tuvalu",
+   "slug": "tuvalu",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "UY",
+   "code3": "URY",
+   "name": "Uruguay",
+   "name_en": "Uruguay",
+   "slug": "uruguay",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "VU",
+   "code3": "VUT",
+   "name": "Vanuatu",
+   "name_en": "Vanuatu",
+   "slug": "vanuatu",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "VA",
+   "code3": "VAT",
+   "name": "Vaticaanstad",
+   "name_en": "Vatican City",
+   "slug": "vaticaanstad",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "VE",
+   "code3": "VEN",
+   "name": "Venezuela",
+   "name_en": "Venezuela",
+   "slug": "venezuela",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "GB",
+   "code3": "GBR",
+   "name": "Verenigd Koninkrijk",
+   "name_en": "United Kingdom",
+   "slug": "verenigd-koninkrijk",
+   "aliases": [
+    "Engeland",
+    "Groot-Brittannië",
+    "UK",
+    "VK",
+    "Schotland",
+    "Wales",
+    "Noord-Ierland",
+    "Londen"
+   ],
+   "eu_roaming": false,
+   "article": "het",
+   "also": [
+    "Groot-Brittannië",
+    "het VK"
+   ],
+   "places": [
+    "Engeland",
+    "Schotland",
+    "Wales",
+    "Noord-Ierland"
+   ]
+  },
+  {
+   "code": "AE",
+   "code3": "ARE",
+   "name": "Verenigde Arabische Emiraten",
+   "name_en": "United Arab Emirates",
+   "slug": "verenigde-arabische-emiraten",
+   "aliases": [
+    "VAE",
+    "Emiraten",
+    "Dubai",
+    "Abu Dhabi"
+   ],
+   "eu_roaming": false,
+   "article": "de",
+   "also": [
+    "de Emiraten",
+    "de VAE"
+   ],
+   "places": [
+    "Dubai",
+    "Abu Dhabi"
+   ]
+  },
+  {
+   "code": "US",
+   "code3": "USA",
+   "name": "Verenigde Staten",
+   "name_en": "United States",
+   "slug": "verenigde-staten",
+   "aliases": [
+    "Amerika",
+    "VS",
+    "USA",
+    "Verenigde Staten van Amerika",
+    "New York",
+    "Florida",
+    "Californië",
+    "Hawaï"
+   ],
+   "eu_roaming": false,
+   "article": "de",
+   "also": [
+    "Amerika",
+    "de VS"
+   ],
+   "places": [
+    "New York",
+    "Florida",
+    "Californië"
+   ]
+  },
+  {
+   "code": "VN",
+   "code3": "VNM",
+   "name": "Vietnam",
+   "name_en": "Vietnam",
+   "slug": "vietnam",
+   "aliases": [
+    "Hanoi",
+    "Ho Chi Minhstad"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Hanoi",
+    "Ho Chi Minhstad"
+   ]
+  },
+  {
+   "code": "WF",
+   "code3": "WLF",
+   "name": "Wallis en Futuna",
+   "name_en": "Wallis & Futuna",
+   "slug": "wallis-en-futuna",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "ZM",
+   "code3": "ZMB",
+   "name": "Zambia",
+   "name_en": "Zambia",
+   "slug": "zambia",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "ZW",
+   "code3": "ZWE",
+   "name": "Zimbabwe",
+   "name_en": "Zimbabwe",
+   "slug": "zimbabwe",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "ZA",
+   "code3": "ZAF",
+   "name": "Zuid-Afrika",
+   "name_en": "South Africa",
+   "slug": "zuid-afrika",
+   "aliases": [
+    "Kaapstad"
+   ],
+   "eu_roaming": false,
+   "places": [
+    "Kaapstad"
+   ]
+  },
+  {
+   "code": "KR",
+   "code3": "KOR",
+   "name": "Zuid-Korea",
+   "name_en": "South Korea",
+   "slug": "zuid-korea",
+   "aliases": [
+    "Korea",
+    "Seoul"
+   ],
+   "eu_roaming": false,
+   "also": [
+    "Korea"
+   ]
+  },
+  {
+   "code": "SS",
+   "code3": "SSD",
+   "name": "Zuid-Soedan",
+   "name_en": "South Sudan",
+   "slug": "zuid-soedan",
+   "aliases": [],
+   "eu_roaming": false
+  },
+  {
+   "code": "SE",
+   "code3": "SWE",
+   "name": "Zweden",
+   "name_en": "Sweden",
+   "slug": "zweden",
+   "aliases": [],
+   "eu_roaming": true
+  },
+  {
+   "code": "CH",
+   "code3": "CHE",
+   "name": "Zwitserland",
+   "name_en": "Switzerland",
+   "slug": "zwitserland",
+   "aliases": [
+    "Zwitserse Alpen"
+   ],
+   "eu_roaming": false
+  }
+ ]
+}

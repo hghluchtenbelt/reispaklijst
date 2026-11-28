@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  {% if noindex %}<meta name="robots" content="noindex,nofollow">{% endif %}
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" type="image/svg+xml" href="{{ asset_url('favicon.svg') }}">
+  <meta property="og:site_name" content="Reispaklijst.nl">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="theme-color" content="#0f1d2d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ asset_url('style.css') }}">
+  {% for schema in schemas or [] %}
+  <script type="application/ld+json">{{ jsonld_script(schema) | safe }}</script>
+  {% endfor %}
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="#0f1d2d"/><path d="M8 21 C12 11, 20 11, 24 11" fill="none" stroke="#d94826" stroke-width="2.75" stroke-linecap="round" stroke-dasharray="3.5 3.5"/><circle cx="8" cy="21" r="3.4" fill="#faf9f5" stroke="#d94826" stroke-width="2"/><circle cx="24" cy="11" r="3.4" fill="#d94826"/></svg>
+        </span>
+        <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Hoofdnavigatie">
+        <a href="/#kaart">Routebouwer</a>
+        <a href="/landen">Alle landen</a>
+        <a href="/paklijst/stijl/handbagage">Handbagage</a>
+        <a href="/route/zuidoost-azie">Populaire routes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
+        </a>
+        <p class="footer-note">Ik ga op reis: dit is mijn reis. Voer je route in en krijg direct je persoonlijke paklijst, tips per land en eSIM-advies — zonder account en zonder gedoe.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Populaire paklijsten</h3>
+        <ul>
+          <li><a href="/paklijst/japan">Paklijst Japan</a></li>
+          <li><a href="/paklijst/thailand">Paklijst Thailand</a></li>
+          <li><a href="/paklijst/indonesie">Paklijst Indonesië (Bali)</a></li>
+          <li><a href="/paklijst/verenigde-staten">Paklijst Verenigde Staten</a></li>
+          <li><a href="/paklijst/spanje">Paklijst Spanje</a></li>
+          <li><a href="/paklijst/zuid-afrika">Paklijst Zuid-Afrika</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Op reisstijl</h3>
+        <ul>
+          {% for st in packing_styles[:6] %}
+          <li><a href="/paklijst/stijl/{{ st.slug }}">{{ st.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Rondreizen &amp; info</h3>
+        <ul>
+          <li><a href="/route/zuidoost-azie">Zuidoost-Azië</a></li>
+          <li><a href="/route/japan-zuid-korea">Japan &amp; Zuid-Korea</a></li>
+          <li><a href="/route/zuid-afrika-namibie">Zuid-Afrika &amp; Namibië</a></li>
+          <li><a href="/landen">Alle landen (A–Z)</a></li>
+          <li><a href="/over">Over deze site</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Kaartgegevens: Natural Earth (publiek domein) · Live eSIM-prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a></span>
+      <span>Geen cookies · Je paklijst blijft in je eigen browser</span>
+    </div>
+  </footer>
+
+  <script src="{{ asset_url('app.js') }}" defer></script>
+</body>
+</html>

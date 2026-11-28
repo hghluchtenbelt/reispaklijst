@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb no-print" aria-label="Kruimelpad">
+      <a href="/">Home</a> <span>/</span> <span>Paklijst op stijl</span> <span>/</span> <span>{{ style.name }}</span>
+    </nav>
+    <p class="eyebrow">Paklijst per reisstijl</p>
+    <h1>Paklijst {{ style.name | lower }}</h1>
+    <p class="hero-lead">{{ style.intro }}</p>
+    <div class="hero-cta-row no-print">
+      <a class="btn-primary" href="{{ builder_url }}#kaart">Pas aan op jouw landen op de kaart</a>
+      <button type="button" class="btn-outline" onclick="window.print()">Print / PDF checklist</button>
+    </div>
+  </div>
+</section>
+
+<section class="content-band">
+  <div class="container">
+    <div class="packing-grid" data-static-checklist="style-{{ style.slug }}">
+      {% for cat in dossier.categories %}
+      <div class="pack-category">
+        <h3>{{ cat.title }}</h3>
+        <ul class="pack-list">
+          {% for it in cat["items"] %}
+          <li class="pack-item{% if it.essential %} is-essential{% endif %}">
+            <label>
+              <input type="checkbox" data-check-id="style-{{ style.slug }}-{{ it.id }}">
+              <span class="pack-item-body">
+                <span class="pack-item-label">{{ it.label }}</span>
+                {% if it.note %}<small class="pack-item-note">{{ it.note }}</small>{% endif %}
+                {% if it.reason %}<span class="reason-tag">{{ it.reason }}</span>{% endif %}
+              </span>
+            </label>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="content-band discovery-tinted">
+  <div class="container narrow-container">
+    <h2>Veelgestelde vragen</h2>
+    <div class="faq-list">
+      {% for q, a in faqs %}
+      <details class="faq-item" {% if loop.first %}open{% endif %}>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="discovery-section no-print">
+  <div class="container">
+    <h2>Andere paklijst-stijlen</h2>
+    <div class="style-cards-grid">
+      {% for st in other_styles %}
+      <a class="style-card" href="/paklijst/stijl/{{ st.slug }}">
+        <h3>{{ st.name }}</h3>
+        <p>{{ st.intro }}</p>
+        <span class="route-card-cta">Bekijk paklijst →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
