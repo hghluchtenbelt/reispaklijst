@@ -89,6 +89,127 @@ def parse_styles_param(raw: str | None) -> list[str]:
     return [s.strip() for s in raw.split(",") if s.strip() in allowed]
 
 
+def _short_visa_label(visa_action: str, eu_roaming: bool) -> str:
+    if visa_action == "eta":
+        return "Vooraf eTA / ESTA"
+    if visa_action == "evisa":
+        return "Vooraf e-visum"
+    if visa_action == "voa":
+        return "Visum bij aankomst"
+    if visa_action == "check":
+        return "Visum checken"
+    if eu_roaming:
+        return "Geen (EU / ID-kaart)"
+    return "Visumvrij (paspoort)"
+
+
+def _route_map_preview(codes: list[str]) -> dict[str, Any]:
+    """Lightweight SVG slice of the world map cropped around the selected trip stops."""
+    w = world_data()
+    vb = list(world_view(codes))
+    vx0, vy0, vw, vh = vb
+    vx1, vy1 = vx0 + vw, vy0 + vh
+    selected_set = set(codes)
+    shapes_by_code = {sh["code"]: sh for sh in w["countries"]}
+
+    visible_shapes = []
+    for sh in w["countries"]:
+        bx0, by0, bx1, by1 = sh["box"]
+        if bx1 >= vx0 - 120 and bx0 <= vx1 + 120 and by1 >= vy0 - 120 and by0 <= vy1 + 120:
+            visible_shapes.append(
+                {
+                    "code": sh["code"],
+                    "d": sh["d"],
+                    "selected": sh["code"] in selected_set,
+                }
+            )
+
+    pts = []
+    for idx, code in enumerate(codes, start=1):
+        sh = shapes_by_code.get(code)
+        if sh:
+            pts.append({"order": idx, "code": code, "x": sh["x"], "y": sh["y"]})
+
+    arcs = []
+    for i in range(len(pts) - 1):
+        a, b = pts[i], pts[i + 1]
+        dist = ((b["x"] - a["x"]) ** 2 + (b["y"] - a["y"]) ** 2) ** 0.5
+        lift = min(dist * 0.24, 300.0)
+        mx = (a["x"] + b["x"]) / 2
+        my = (a["y"] + b["y"]) / 2 - lift
+        arcs.append(f"M {a['x']} {a['y']} Q {mx:.1f} {my:.1f} {b['x']} {b['y']}")
+
+    return {
+        "view_box": f"{vb[0]:.0f} {vb[1]:.0f} {vb[2]:.0f} {vb[3]:.0f}",
+        "scale": vw / 360.0,
+        "other": w["other"],
+        "shapes": visible_shapes,
+        "points": pts,
+        "arcs": arcs,
+    }
+
+
+def _home_popular_rows(index: CountryIndex) -> list[dict[str, Any]]:
+    """Curated, fact-rich departure register rows for the homepage."""
+    showcase_codes = ["JP", "TH", "ID", "US", "ES", "MA", "ZA", "GB", "TR", "VN"]
+    rows: list[dict[str, Any]] = []
+    for code in showcase_codes:
+        c = index.get(code)
+        if not c:
+            continue
+        p = get_profile(c)
+        plug_status = (
+            "Adapter nodig"
+            if p.adapter_needed
+            else ("Meestal zonder" if p.partial_adapter else "NL-stekker past")
+        )
+        water_short = (
+            "Drinkbaar"
+            if p.water == "drinkbaar"
+            else ("Wisselend" if p.water == "voorzichtig" else "Flessenwater")
+        )
+        plugs_compact = "Type " + ", ".join(p.plugs)
+        rows.append(
+            {
+                "country": c,
+                "profile": p,
+                "plugs_compact": plugs_compact,
+                "plug_status": plug_status,
+                "visa_short": _short_visa_label(p.visa_action, c.eu_roaming),
+                "water_short": water_short,
+            }
+        )
+    return rows
+
+
+def _home_route_rows(index: CountryIndex) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for r in CURATED_ROUTES[:5]:
+        stop_details = []
+        total_days = 0
+        for code, days in r.stops:
+            c = index.get(code)
+            if c:
+                stop_details.append({"code": code, "name": c.name, "days": days})
+                total_days += days
+        route_param = ",".join(f"{code}:{days}" for code, days in r.stops)
+        qs = f"route={route_param}"
+        if r.styles:
+            qs += f"&stijl={','.join(r.styles)}"
+        if r.best_month:
+            qs += f"&maand={r.best_month}"
+        rows.append(
+            {
+                "route": r,
+                "stops": stop_details,
+                "total_days": total_days,
+                "dossier_url": f"/reis?{qs}",
+                "seo_url": f"/route/{r.slug}",
+            }
+        )
+    return rows
+
+
 def _world_client_payload(index: CountryIndex) -> dict[str, Any]:
     """Compact JSON payload for the interactive world map & instant search."""
     w = world_data()
@@ -140,6 +261,8 @@ def create_app(
     templates.env.globals["jsonld_script"] = jsonld_script
 
     world_payload_cache = _world_client_payload(index)
+    popular_rows_cache = _home_popular_rows(index)
+    route_rows_cache = _home_route_rows(index)
 
     @app.middleware("http")
     async def canonical_host_and_headers(request: Request, call_next):
@@ -273,22 +396,11 @@ def create_app(
         maand: int | None = Query(default=None),
         handbagage: bool = Query(default=False),
         gezelschap: str = Query(default="solo"),
+        edit: bool = Query(default=False),
     ) -> HTMLResponse:
         stops = parse_route_param(route)
         styles = parse_styles_param(stijl)
         safe_month = maand if maand and 1 <= maand <= 12 else None
-        initial_dossier = (
-            build_trip_dossier(
-                index,
-                stops,
-                styles=styles,
-                month=safe_month,
-                handbagage=handbagage,
-                gezelschap=gezelschap if gezelschap in ("solo", "koppel", "gezin") else "solo",
-            )
-            if stops
-            else None
-        )
         initial_state = {
             "stops": [{"code": c, "days": d} for c, d in stops if index.get(c)],
             "styles": styles,
@@ -296,6 +408,7 @@ def create_app(
             "climate": "",
             "handbagage": handbagage,
             "gezelschap": gezelschap if gezelschap in ("solo", "koppel", "gezin") else "solo",
+            "edit": edit,
         }
         return templates.TemplateResponse(
             request,
@@ -304,11 +417,89 @@ def create_app(
                 "title": "Reispaklijst.nl — Ik ga op reis: route, paklijst, tips & eSIM in één klik",
                 "description": "Voer je reis in op de wereldkaart en krijg direct je persoonlijke paklijst, praktische tips per land (stekker, visum, water, geld) en live eSIM-advies.",
                 "canonical": f"{cfg.site_url}/",
-                "popular_countries": index.popular[:16],
-                "initial_dossier": initial_dossier,
+                "popular_rows": popular_rows_cache,
+                "route_rows": route_rows_cache,
                 "initial_state": initial_state,
                 "world_parts": world_parts(),
                 "schemas": [website_schema(cfg.site_url), webapp_schema(cfg.site_url)],
+            },
+        )
+
+    @app.api_route("/reis", methods=["GET", "HEAD"], response_class=HTMLResponse)
+    async def trip_dossier_page(
+        request: Request,
+        route: str = Query(default=""),
+        stijl: str | None = Query(default=None),
+        maand: int | None = Query(default=None),
+        handbagage: bool = Query(default=False),
+        gezelschap: str = Query(default="solo"),
+        verbruik: str = Query(default="normaal"),
+    ) -> Response:
+        stops_raw = parse_route_param(route)
+        valid_pairs: list[tuple[Country, int]] = []
+        seen: set[str] = set()
+        for code, days in stops_raw:
+            c = index.get(code)
+            if c and c.code not in seen:
+                seen.add(c.code)
+                valid_pairs.append((c, days))
+
+        if not valid_pairs:
+            return RedirectResponse("/", status_code=302)
+
+        styles = parse_styles_param(stijl)
+        safe_month = maand if maand and 1 <= maand <= 12 else None
+        safe_gez = gezelschap if gezelschap in ("solo", "koppel", "gezin") else "solo"
+        safe_usage = (
+            verbruik if verbruik in ("licht", "normaal", "zwaar", "onbeperkt") else "normaal"
+        )
+
+        dossier = build_trip_dossier(
+            index,
+            [(c.code, d) for c, d in valid_pairs],
+            styles=styles,
+            month=safe_month,
+            handbagage=handbagage,
+            gezelschap=safe_gez,
+        )
+        esim_advice = await esim.build_trip_advice(valid_pairs, usage=safe_usage)
+        route_map = _route_map_preview([c.code for c, _ in valid_pairs])
+
+        route_param = ",".join(f"{c.code}:{d}" for c, d in valid_pairs)
+        edit_qs = f"route={route_param}&edit=1"
+        if styles:
+            edit_qs += f"&stijl={','.join(styles)}"
+        if safe_month:
+            edit_qs += f"&maand={safe_month}"
+        if handbagage:
+            edit_qs += "&handbagage=1"
+        if safe_gez != "solo":
+            edit_qs += f"&gezelschap={safe_gez}"
+
+        names_str = " → ".join(c.name for c, _ in valid_pairs)
+        initial_state = {
+            "stops": [{"code": c.code, "days": d} for c, d in valid_pairs],
+            "styles": styles,
+            "month": safe_month,
+            "handbagage": handbagage,
+            "gezelschap": safe_gez,
+            "usage": safe_usage,
+        }
+
+        return templates.TemplateResponse(
+            request,
+            "reis.html",
+            {
+                "title": f"Reisdossier {names_str} ({dossier['summary']['total_days']} dagen) | Reispaklijst.nl",
+                "description": f"Persoonlijke paklijst, tips per land en eSIM-advies voor {names_str}.",
+                "canonical": f"{cfg.site_url}/",
+                "noindex": True,
+                "dossier": dossier,
+                "esim_advice": esim_advice,
+                "route_map": route_map,
+                "edit_route_url": f"/?{edit_qs}",
+                "initial_state": initial_state,
+                "schemas": [],
             },
         )
 

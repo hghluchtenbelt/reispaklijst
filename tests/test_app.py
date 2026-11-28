@@ -53,6 +53,32 @@ def test_core_pages_and_head_requests():
         assert head.status_code == 200, f"HEAD {path} failed with {head.status_code}"
 
 
+def test_trip_dossier_page_and_home_register():
+    client = _make_client()
+
+    home = client.get("/")
+    assert home.status_code == 200
+    assert "Vertrekregister" in home.text
+    assert "Type A, B" in home.text
+    assert "data-route-picker" in home.text
+
+    empty_reis = client.get("/reis", follow_redirects=False)
+    assert empty_reis.status_code == 302
+    assert empty_reis.headers["location"] == "/"
+
+    reis = client.get("/reis?route=TH:9,KH:4,VN:8&stijl=backpacken,strand&maand=11")
+    assert reis.status_code == 200
+    assert "noindex" in reis.text
+    assert "Thailand" in reis.text
+    assert "Cambodja" in reis.text
+    assert "Vietnam" in reis.text
+    assert "Route wijzigen op kaart" in reis.text
+    assert "ssr-dossier-data" in reis.text
+
+    head_reis = client.head("/reis?route=JP:14")
+    assert head_reis.status_code == 200
+
+
 def test_canonical_redirects_and_404():
     client = _make_client()
     r_www = client.get(

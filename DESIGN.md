@@ -1,19 +1,26 @@
-# DESIGN.md — Reispaklijst.nl
+# Design System — Reispaklijst.nl
 
-Locked consumer-travel design system for `reispaklijst.nl`, built around the user's Stippl visual reference and audited for craft, legibility, and zero-friction route building.
+## Visual Direction: Jet-Age Atlas & Departure Register
+The site adopts a calm, high-legibility travel wayfinding aesthetic derived directly from the **reispaklijst.nl** brand mark (folded royal-blue world map, white checkmark, orange departure paper plane, deep navy wordmark).
 
-## Visual Direction
-**Warm, Modern Consumer Travel App** — airy pastel atmospheric hero canvas (`#fdf3f5` → `#f2f9f7`), floating pill navigation bar, deep pine-navy ink (`#132a3e`), vibrant travel emerald (`#10b981` / `#0d9468`) primary accent, editorial italic serif display pairing (`Instrument Serif` in emerald alongside `Plus Jakarta Sans` ExtraBold), crisp rounded cards with drawn SVG category icons, and an interactive split-screen hero + live world map so the packing list surfaces right at the fold.
+- **Opening experience (`/`):** Uncluttered, centered search + guiding interactive world map. Selecting countries reveals an ordered departure bar (`1 Thailand 9d`, `2 Cambodja 4d`, `3 Vietnam 8d`) with a primary action (**`Open mijn reisdossier →`**) that opens the dedicated `/reis` page rather than expanding content beneath the map.
+- **Dedicated trip workspace (`/reis`):** Server-side rendered immediately with a compact SVG route preview, 4-column hairline-ruled diagnostic ledger, underline tabs (`Paklijst`, `Tips per land`, `eSIM-advies`, `Vóór vertrek`), and a 2-column hairline-ruled checklist.
+- **Zero card grids:** Below-the-fold sections and SEO pages use 1px-ruled editorial registers (`Vertrekregister`), numbered itinerary ledgers (`Veelgekozen rondreizen`), and 2-column ruled style directories.
 
-## Color Tokens (`:root`)
-- `--bg: #ffffff` / `--bg-soft: #f7f9fb` — Clean primary canvas
-- `--hero-wash: linear-gradient(135deg, #fdf2f4 0%, #f5f9f8 58%, #eef7fb 100%)` — Soft airy hero atmosphere
-- `--surface: #ffffff` — Elevated sheet & card surfaces
-- `--ink: #132a3e` / `--ink-2: #4a5e72` / `--ink-3: #6c8094` — Friendly high-contrast pine-navy ink
-- `--emerald: #10b981` / `--emerald-2: #0a8f63` / `--emerald-soft: #e6f8f1` / `--emerald-line: #a7e5ce` — Brand primary, selected map countries, primary buttons, serif italic accent
-- `--amber-ink: #8a5000` / `--amber-bg: #fef6e4` / `--amber-line: #f3d598` — Action-required alerts (visas, plug adapters, border warnings)
-- `--sea: #e5f3fa` / `--land: #ffffff` / `--coast: #9fc2d9` / `--land-hover: #cde8de` — Soft, friendly modern cartography
+## Brand Palette (`src/reispaklijst/static/style.css`)
+- **Canvas & Surfaces:** `#ffffff` (`--bg`), `#f7f9fc` (`--bg-paper`), `#eaf2fb` (`--bg-sea`)
+- **Ink:** `#0d1b36` (`--ink`, deep logo navy), `#384a68` (`--ink-2`), `#5b6d8a` (`--ink-3`)
+- **Rules:** `#dde5f0` (`--rule`), `#c0cfe2` (`--rule-strong`)
+- **Brand Royal Blue:** `#1849d6` (`--brand`), `#1239ad` (`--brand-hover`), `#eef4ff` (`--brand-soft`)
+- **Departure Orange Signal:** `#f06d14` (`--signal`, flight arcs & pins), `#b84805` (`--signal-ink`, WCAG AA text), `#fff4ec` (`--signal-soft`)
+- **Confirmation Green:** `#0d7a56` (`--good`, EU-roaming / safe tap water), `#ecf8f3` (`--good-soft`)
 
 ## Typography
-- **UI & Display:** `Plus Jakarta Sans` (400, 500, 600, 700, 800) with `tabular-nums` for days, counts, and prices.
-- **Editorial Accent:** `Instrument Serif` italic in `--emerald-2` for the hero's second display line ("Pak elke reis in minuten."), matching the user's Stippl reference.
+- **Display & Headings:** `Overpass` (600, 700, 800) — highway/airport wayfinding family
+- **Body & Checklists:** `IBM Plex Sans` (400, 500, 600, 700)
+- **Tabular Codes & Metadata:** `IBM Plex Mono` (400, 500) for ISO codes, day counts, prices, and indices
+
+## Brand Assets
+- `src/reispaklijst/static/logo-header.png` — Transparent Retina navbar lockup (folded map + `reispaklijst.nl`)
+- `src/reispaklijst/static/logo-full.png` — Full transparent lockup with *"Klaar voor vertrek."* tagline (footer)
+- `src/reispaklijst/static/favicon.svg` — Simplified vector icon of the folded blue map, checkmark, and orange paper plane

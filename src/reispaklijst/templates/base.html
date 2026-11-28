@@ -17,10 +17,10 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
-  <meta name="theme-color" content="#0f9f74">
+  <meta name="theme-color" content="#1849d6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset_url('style.css') }}">
   {% for schema in schemas or [] %}
   <script type="application/ld+json">{{ jsonld_script(schema) | safe }}</script>
@@ -29,9 +29,8 @@
 <body>
   <header class="site-header no-print">
     <div class="container header-inner">
-      <a class="brand" href="/">
-        <img class="brand-mark" src="{{ asset_url('logo-mark.svg') }}" alt="" width="28" height="28">
-        <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
+      <a class="brand" href="/" aria-label="Reispaklijst.nl — Home">
+        <img class="brand-logo" src="{{ asset_url('logo-header.png') }}" alt="reispaklijst.nl" width="152" height="36">
       </a>
       <nav class="site-nav" aria-label="Hoofdnavigatie">
         <a href="/landen">Landen</a>
@@ -48,14 +47,13 @@
   <footer class="site-footer no-print">
     <div class="container footer-grid">
       <div class="footer-col footer-brand">
-        <a class="brand brand-on-dark" href="/">
-          <img class="brand-mark" src="{{ asset_url('logo-mark.svg') }}" alt="" width="26" height="26">
-          <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
+        <a class="footer-logo-link" href="/" aria-label="Reispaklijst.nl — Home">
+          <img class="footer-logo" src="{{ asset_url('logo-full.png') }}" alt="reispaklijst.nl — Klaar voor vertrek." width="176" height="46" loading="lazy">
         </a>
-        <p class="footer-note">Voer je reis in en krijg direct je persoonlijke paklijst, tips per land en actueel eSIM-advies — zonder account.</p>
+        <p class="footer-note">Voer je reis in en krijg direct je persoonlijke paklijst, tips per land en actueel eSIM-advies — zonder account en zonder cookies.</p>
       </div>
       <div class="footer-col">
-        <h3>Populaire bestemmingen</h3>
+        <h3>Bestemmingen</h3>
         <ul>
           <li><a href="/paklijst/japan">Paklijst Japan</a></li>
           <li><a href="/paklijst/thailand">Paklijst Thailand</a></li>
@@ -65,10 +63,10 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h3>Rondreizen en info</h3>
+        <h3>Rondreizen &amp; info</h3>
         <ul>
           <li><a href="/route/zuidoost-azie">Zuidoost-Azië</a></li>
-          <li><a href="/route/japan-zuid-korea">Japan en Zuid-Korea</a></li>
+          <li><a href="/route/japan-zuid-korea">Japan &amp; Zuid-Korea</a></li>
           <li><a href="/paklijst/stijl/handbagage">Alleen handbagage</a></li>
           <li><a href="/over">Over deze site</a></li>
           <li><a href="/privacy">Privacy</a></li>
@@ -76,8 +74,8 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>Kaart: Natural Earth · Live eSIM-prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a></span>
-      <span>Geen cookies, je lijst blijft in je browser</span>
+      <span>Kaartdata: Natural Earth · Live eSIM-vergelijking via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a></span>
+      <span>Je paklijst blijft lokaal in je browser</span>
     </div>
   </footer>
 
