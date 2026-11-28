@@ -17,10 +17,10 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
-  <meta name="theme-color" content="#0f1d2d">
+  <meta name="theme-color" content="#11161b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset_url('style.css') }}">
   {% for schema in schemas or [] %}
   <script type="application/ld+json">{{ jsonld_script(schema) | safe }}</script>
@@ -31,7 +31,7 @@
     <div class="container header-inner">
       <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="#0f1d2d"/><path d="M8 21 C12 11, 20 11, 24 11" fill="none" stroke="#d94826" stroke-width="2.75" stroke-linecap="round" stroke-dasharray="3.5 3.5"/><circle cx="8" cy="21" r="3.4" fill="#faf9f5" stroke="#d94826" stroke-width="2"/><circle cx="24" cy="11" r="3.4" fill="#d94826"/></svg>
+          <svg viewBox="0 0 32 32" width="24" height="24"><rect width="32" height="32" rx="6" fill="#11161b"/><path d="M8 21 C12 11, 20 11, 24 11" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3.5"/><circle cx="8" cy="21" r="3.2" fill="#1446a0" stroke="#ffffff" stroke-width="1.8"/><circle cx="24" cy="11" r="3.2" fill="#d9a404"/></svg>
         </span>
         <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
       </a>
@@ -39,7 +39,7 @@
         <a href="/#kaart">Routebouwer</a>
         <a href="/landen">Alle landen</a>
         <a href="/paklijst/stijl/handbagage">Handbagage</a>
-        <a href="/route/zuidoost-azie">Populaire routes</a>
+        <a href="/route/zuidoost-azie">Rondreizen</a>
       </nav>
     </div>
   </header>
@@ -54,33 +54,25 @@
         <a class="brand" href="/">
           <span class="brand-name">reispaklijst<span class="brand-tld">.nl</span></span>
         </a>
-        <p class="footer-note">Ik ga op reis: dit is mijn reis. Voer je route in en krijg direct je persoonlijke paklijst, tips per land en eSIM-advies — zonder account en zonder gedoe.</p>
+        <p class="footer-note">Ik ga op reis: dit is mijn reis. Voer je route in en krijg direct je persoonlijke paklijst, landentips en eSIM-advies zonder account.</p>
       </div>
       <div class="footer-col">
-        <h3>Populaire paklijsten</h3>
+        <h3>Bestemmingen &amp; stijlen</h3>
         <ul>
           <li><a href="/paklijst/japan">Paklijst Japan</a></li>
           <li><a href="/paklijst/thailand">Paklijst Thailand</a></li>
-          <li><a href="/paklijst/indonesie">Paklijst Indonesië (Bali)</a></li>
+          <li><a href="/paklijst/indonesie">Paklijst Indonesië</a></li>
           <li><a href="/paklijst/verenigde-staten">Paklijst Verenigde Staten</a></li>
-          <li><a href="/paklijst/spanje">Paklijst Spanje</a></li>
-          <li><a href="/paklijst/zuid-afrika">Paklijst Zuid-Afrika</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h3>Op reisstijl</h3>
-        <ul>
-          {% for st in packing_styles[:6] %}
-          <li><a href="/paklijst/stijl/{{ st.slug }}">{{ st.name }}</a></li>
-          {% endfor %}
+          <li><a href="/paklijst/stijl/handbagage">Alleen handbagage</a></li>
+          <li><a href="/paklijst/stijl/backpacken">Backpacken</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h3>Rondreizen &amp; info</h3>
         <ul>
           <li><a href="/route/zuidoost-azie">Zuidoost-Azië</a></li>
-          <li><a href="/route/japan-zuid-korea">Japan &amp; Zuid-Korea</a></li>
-          <li><a href="/route/zuid-afrika-namibie">Zuid-Afrika &amp; Namibië</a></li>
+          <li><a href="/route/japan-zuid-korea">Japan en Zuid-Korea</a></li>
+          <li><a href="/route/zuid-afrika-namibie">Zuid-Afrika en Namibië</a></li>
           <li><a href="/landen">Alle landen (A–Z)</a></li>
           <li><a href="/over">Over deze site</a></li>
           <li><a href="/privacy">Privacy</a></li>
@@ -88,8 +80,8 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>Kaartgegevens: Natural Earth (publiek domein) · Live eSIM-prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a></span>
-      <span>Geen cookies · Je paklijst blijft in je eigen browser</span>
+      <span>Kaartgegevens: Natural Earth (publiek domein). Live eSIM-prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a>.</span>
+      <span>Geen cookies, je paklijst blijft lokaal in je browser.</span>
     </div>
   </footer>
 

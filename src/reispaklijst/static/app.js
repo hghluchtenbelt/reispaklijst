@@ -92,21 +92,23 @@
   const state = {
     stops: initialFromServer.stops?.length
       ? initialFromServer.stops
-      : (savedRoute?.stops?.length ? savedRoute.stops : []),
+      : savedRoute?.stops?.length
+      ? savedRoute.stops
+      : [],
     styles: new Set(
       initialFromServer.stops?.length
-        ? (initialFromServer.styles || [])
-        : (savedRoute?.styles || [])
+        ? initialFromServer.styles || []
+        : savedRoute?.styles || []
     ),
     month: initialFromServer.stops?.length
-      ? (initialFromServer.month || "")
-      : (savedRoute?.month || ""),
+      ? initialFromServer.month || ""
+      : savedRoute?.month || "",
     handbagage: initialFromServer.stops?.length
       ? Boolean(initialFromServer.handbagage)
       : Boolean(savedRoute?.handbagage),
     gezelschap: initialFromServer.stops?.length
-      ? (initialFromServer.gezelschap || "solo")
-      : (savedRoute?.gezelschap || "solo"),
+      ? initialFromServer.gezelschap || "solo"
+      : savedRoute?.gezelschap || "solo",
     usage: "normaal",
     packFilter: "all",
     activeTab: "paklijst",
@@ -121,7 +123,6 @@
   let viewBox = [180, 110, 6040, 2944];
   let animFrame = null;
 
-  // DOM refs
   const svg = document.getElementById("world-svg");
   const gOther = document.getElementById("map-other");
   const gCountries = document.getElementById("map-countries");
@@ -157,7 +158,6 @@
   const selectGezelschap = document.getElementById("select-gezelschap");
   const toggleHandbagage = document.getElementById("toggle-handbagage");
 
-  // Sync modifier controls from state
   function syncControlsFromState() {
     document.querySelectorAll("#style-chips .toggle-chip").forEach((btn) => {
       btn.classList.toggle("is-active", state.styles.has(btn.dataset.style));
@@ -201,7 +201,11 @@
     drawRouteOverlay();
   }
 
-  function animateViewBox(target, duration = 380) {
+  function animateViewBox(target, duration = 360) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyViewBox(target);
+      return;
+    }
     if (animFrame) cancelAnimationFrame(animFrame);
     const start = [...viewBox];
     const t0 = performance.now();
@@ -255,7 +259,6 @@
     animateViewBox(clampViewBox([newX, newY, newW, newH]), 200);
   }
 
-  // Pan & Wheel zoom on SVG
   let dragInfo = null;
   svg.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
@@ -294,9 +297,7 @@
     const wasDrag = dragInfo.moved;
     dragInfo = null;
     svg.classList.remove("is-dragging");
-    if (wasDrag) {
-      svg._suppressClickUntil = performance.now() + 80;
-    }
+    if (wasDrag) svg._suppressClickUntil = performance.now() + 80;
   });
   svg.addEventListener(
     "wheel",
@@ -364,13 +365,10 @@
       })
       .filter(Boolean);
 
-    // Draw smooth curved arcs between consecutive stops
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i];
       const b = pts[i + 1];
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.hypot(dx, dy);
+      const dist = Math.hypot(b.x - a.x, b.y - a.y);
       const lift = Math.min(dist * 0.28, 460);
       const mx = (a.x + b.x) / 2;
       const my = (a.y + b.y) / 2 - lift;
@@ -387,9 +385,8 @@
       gRoutes.appendChild(fg);
     }
 
-    // Scale pin radius smoothly with current viewBox width
     const pinR = Math.max(22, Math.min(72, viewBox[2] * 0.0135));
-    const fontSize = pinR * 1.15;
+    const fontSize = pinR * 1.1;
 
     for (const pt of pts) {
       const g = document.createElementNS(SVG_NS, "g");
@@ -411,7 +408,6 @@
     }
   }
 
-  // Hover & click delegation on SVG countries
   gCountries.addEventListener("pointermove", (e) => {
     const code = e.target?.dataset?.code;
     if (!code || dragInfo?.moved) {
@@ -422,15 +418,14 @@
     if (!meta) return;
     const inRoute = state.stops.some((s) => s.code === code);
     const stageRect = svg.parentElement.getBoundingClientRect();
-    let left = e.clientX - stageRect.left;
+    const left = e.clientX - stageRect.left;
     const top = e.clientY - stageRect.top;
     const flip = left > stageRect.width - 230;
     tooltip.style.left = `${left}px`;
     tooltip.style.top = `${top}px`;
     tooltip.style.transform = flip ? "translate(calc(-100% - 14px), -50%)" : "translate(14px, -50%)";
-    tooltip.innerHTML = `<strong>${meta.flag} ${meta.name}</strong><span>${
-      inRoute ? "✓ In je route · klik om te verwijderen" : "+ Klik om toe te voegen"
-    } · ${meta.eu ? "EU-roaming" : "eSIM"}</span>`;
+    const statusText = inRoute ? "In je route (klik om te verwijderen)" : "Klik om toe te voegen";
+    tooltip.innerHTML = `<strong>${escapeHtml(meta.name)} (${meta.code})</strong><span>${statusText}, ${meta.eu ? "EU-roaming" : "eSIM"}</span>`;
     tooltip.hidden = false;
   });
 
@@ -445,7 +440,6 @@
     toggleCountry(code);
   });
 
-  // Continent tabs & zoom buttons
   document.querySelectorAll(".continent-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".continent-btn").forEach((b) => b.classList.remove("is-active"));
@@ -462,7 +456,9 @@
       else if (act === "out") zoomBy(1.38);
       else if (act === "fit") animateViewBox(computeFitBox(state.stops.map((s) => s.code)));
       else if (act === "reset") {
-        document.querySelectorAll(".continent-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.part === "wereld"));
+        document.querySelectorAll(".continent-btn").forEach((b) =>
+          b.classList.toggle("is-active", b.dataset.part === "wereld")
+        );
         animateViewBox(world ? [...world.whole] : [180, 110, 6040, 2944]);
       }
     });
@@ -511,7 +507,7 @@
     scheduleTripFetch();
   }
 
-  // --- ROUTE STOPS STRIP (DRAG REORDER + DAYS STEPPER) ---
+  // --- ROUTE STOPS STRIP ---
   function renderStopsStrip() {
     stopsList.innerHTML = "";
     const hasStops = state.stops.length > 0;
@@ -524,18 +520,11 @@
     }
 
     const totalDays = state.stops.reduce((sum, s) => sum + s.days, 0);
-    routeMeta.textContent = `${state.stops.length} ${state.stops.length === 1 ? "land" : "landen"} · ${totalDays} dagen totaal`;
+    routeMeta.textContent = `${state.stops.length} ${state.stops.length === 1 ? "land" : "landen"}, ${totalDays} dagen totaal`;
 
     state.stops.forEach((stop, idx) => {
       const meta = countryMap.get(stop.code);
       if (!meta) return;
-      if (idx > 0) {
-        const arrow = document.createElement("li");
-        arrow.className = "stop-connector";
-        arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "→";
-        stopsList.appendChild(arrow);
-      }
 
       const li = document.createElement("li");
       li.className = "stop-pill";
@@ -543,14 +532,14 @@
       li.dataset.idx = String(idx);
       li.innerHTML = `
         <span class="stop-num">${idx + 1}</span>
-        <span class="stop-name">${meta.flag} ${meta.name}</span>
+        <span class="stop-name">${escapeHtml(meta.name)}</span>
         <span class="day-stepper">
           <button type="button" data-act="dec" aria-label="Minder dagen">−</button>
           <span>${stop.days}d</span>
           <button type="button" data-act="inc" aria-label="Meer dagen">+</button>
         </span>
-        ${state.stops.length > 1 ? `<button type="button" class="stop-ctrl-btn" data-act="left" title="Eerder in route" aria-label="Eerder">←</button><button type="button" class="stop-ctrl-btn" data-act="right" title="Later in route" aria-label="Later">→</button>` : ""}
-        <button type="button" class="stop-ctrl-btn stop-remove" data-act="remove" title="Verwijder ${meta.name}" aria-label="Verwijder ${meta.name}">×</button>
+        ${state.stops.length > 1 ? `<button type="button" class="stop-ctrl-btn" data-act="left" title="Eerder in route" aria-label="Eerder">&lt;</button><button type="button" class="stop-ctrl-btn" data-act="right" title="Later in route" aria-label="Later">&gt;</button>` : ""}
+        <button type="button" class="stop-ctrl-btn stop-remove" data-act="remove" title="Verwijder ${escapeHtml(meta.name)}" aria-label="Verwijder ${escapeHtml(meta.name)}">×</button>
       `;
 
       li.addEventListener("click", (e) => {
@@ -572,7 +561,6 @@
         }
       });
 
-      // Drag & drop reorder
       li.addEventListener("dragstart", (e) => {
         li.classList.add("is-dragging-pill");
         e.dataTransfer.setData("text/plain", String(idx));
@@ -618,7 +606,7 @@
     lastMatches = matches;
     focusedIdx = matches.length ? 0 : -1;
     if (!matches.length) {
-      searchDropdown.innerHTML = `<div style="padding:10px 12px;color:var(--ink-3);font-size:.88rem">Geen land gevonden voor "${searchInput.value}"</div>`;
+      searchDropdown.innerHTML = `<div style="padding:10px 12px;color:var(--ink-3);font-size:.88rem">Geen land gevonden voor "${escapeHtml(searchInput.value)}"</div>`;
       searchDropdown.hidden = false;
       return;
     }
@@ -627,17 +615,17 @@
     searchDropdown.innerHTML = matches
       .map((c, i) => {
         const added = selected.has(c.code);
-        const aliasHit = c.aliases?.length ? ` · ${c.aliases.slice(0, 2).join(", ")}` : "";
+        const subText = c.aliases?.length ? `${c.region} (${c.aliases.slice(0, 2).join(", ")})` : c.region;
         return `
           <button type="button" class="search-option${i === 0 ? " is-focused" : ""}" data-code="${c.code}" role="option">
             <span class="search-option-left">
-              <span>${c.flag}</span>
+              <span class="iso-badge">${c.code}</span>
               <span>
-                <span class="search-option-name">${c.name}</span>
-                <span class="search-option-sub">${c.region}${aliasHit}</span>
+                <span class="search-option-name">${escapeHtml(c.name)}</span>
+                <span class="search-option-sub">${escapeHtml(subText)}</span>
               </span>
             </span>
-            <span class="search-option-tag ${added ? "tag-added" : "tag-eu"}">${added ? "✓ In route" : c.eu ? "EU-roaming" : "eSIM"}</span>
+            <span class="search-option-tag ${added ? "tag-added" : "tag-eu"}">${added ? "In route" : c.eu ? "EU-roaming" : "eSIM"}</span>
           </button>`;
       })
       .join("");
@@ -746,13 +734,12 @@
     persistState();
     try {
       await navigator.clipboard.writeText(window.location.href);
-      showToast("Link naar jouw reis gekopieerd!");
+      showToast("Link naar jouw reis gekopieerd");
     } catch {
       showToast("Kopieer de URL uit je adresbalk om te delen");
     }
   });
 
-  // Dossier tabs
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const tab = btn.dataset.tab;
@@ -770,7 +757,6 @@
     });
   });
 
-  // Packing filters
   document.querySelectorAll("[data-pack-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.packFilter = btn.dataset.packFilter;
@@ -781,7 +767,6 @@
     });
   });
 
-  // eSIM usage pills
   document.querySelectorAll("[data-usage]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.usage = btn.dataset.usage;
@@ -792,7 +777,6 @@
     });
   });
 
-  // Custom packing item
   customForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const text = customInput.value.trim();
@@ -811,7 +795,7 @@
     const checks = readJSON(STORAGE_CHECKS, {});
     const custom = readJSON(STORAGE_CUSTOM, []);
     const lines = [
-      `Reispaklijst: ${currentDossier.countries.map((c) => `${c.name} (${c.days}d)`).join(" → ")}`,
+      `Reispaklijst: ${currentDossier.countries.map((c) => `${c.name} (${c.days}d)`).join(" - ")}`,
       "",
     ];
     for (const cat of currentDossier.categories) {
@@ -830,7 +814,7 @@
     }
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
-      showToast("Paklijst gekopieerd — plak in WhatsApp of Notities!");
+      showToast("Paklijst gekopieerd voor WhatsApp of Notities");
     } catch {
       showToast("Kopiëren mislukt");
     }
@@ -880,7 +864,7 @@
       renderEsimAdvice(data);
     } catch (err) {
       if (err.name === "AbortError") return;
-      esimContainer.innerHTML = `<div class="loading-box">Kon eSIM-advies niet laden. <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">Bekijk direct op esimreisvergelijker.nl →</a></div>`;
+      esimContainer.innerHTML = `<div class="loading-box">Kon eSIM-advies niet laden. <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">Bekijk direct op esimreisvergelijker.nl</a></div>`;
     }
   }
 
@@ -890,21 +874,21 @@
     badgeCountries.textContent = String(s.country_count);
 
     const pills = [
-      `<span class="stat-pill">${s.country_count} ${s.country_count === 1 ? "land" : "landen"} · ${s.total_days} dagen</span>`,
+      `<span class="stat-pill">${s.country_count} ${s.country_count === 1 ? "land" : "landen"}, ${s.total_days} dagen</span>`,
       s.adapter_needed
         ? `<span class="stat-pill is-warn">Wereldstekker: Type ${s.plugs_needed.join("/")}</span>`
         : `<span class="stat-pill is-good">NL-stekker past</span>`,
       s.non_eu_count > 0
-        ? `<span class="stat-pill is-warn">${s.non_eu_count}× buiten EU (eSIM)</span>`
+        ? `<span class="stat-pill is-warn">${s.non_eu_count} buiten EU (eSIM)</span>`
         : `<span class="stat-pill is-good">Volledig EU-roaming</span>`,
     ];
-    if (s.handbagage) pills.push(`<span class="stat-pill is-good">Handbagage-modus</span>`);
+    if (s.handbagage) pills.push(`<span class="stat-pill is-good">Handbagage</span>`);
     summaryStats.innerHTML = pills.join("");
 
     insightsStrip.innerHTML = d.insights
       .map(
         (ins) =>
-          `<div class="insight-card tone-${ins.tone}"><strong>${ins.title}</strong><p>${ins.body}</p></div>`
+          `<div class="insight-card tone-${ins.tone}"><strong>${escapeHtml(ins.title)}</strong><p>${escapeHtml(ins.body)}</p></div>`
       )
       .join("");
 
@@ -936,7 +920,7 @@
     const pct = total ? Math.round((done / total) * 100) : 0;
     packProgressLabel.textContent = `${done} van ${total} ingepakt`;
     packProgressPct.textContent = `${pct}%`;
-    packProgressBar.style.width = `${pct}%`;
+    packProgressBar.style.transform = `scaleX(${total ? done / total : 0})`;
     badgePack.textContent = `${done}/${total}`;
 
     packingGrid.innerHTML = allCats
@@ -951,7 +935,7 @@
         const catDone = cat.items.filter((it) => checks[it.id]).length;
         return `
           <div class="pack-category">
-            <h3><span>${cat.title}</span><span class="cat-count">${catDone}/${cat.items.length}</span></h3>
+            <h3><span>${escapeHtml(cat.title)}</span><span class="cat-count">${catDone}/${cat.items.length}</span></h3>
             <ul class="pack-list">
               ${visibleItems
                 .map((it) => {
@@ -1001,33 +985,33 @@
         const waterLabel =
           c.water === "drinkbaar" ? "Drinkbaar" : c.water === "voorzichtig" ? "Wisselend" : "Niet drinkbaar";
         const plugBadge = c.adapter_needed
-          ? `<span class="is-warn">Adapter nodig</span>`
+          ? `<span class="is-warn">adapter nodig</span>`
           : c.partial_adapter
-          ? `Meestal geen adapter`
-          : `<span class="is-good">Geen adapter nodig</span>`;
+          ? `meestal geen adapter`
+          : `<span class="is-good">geen adapter nodig</span>`;
         return `
           <article class="country-dossier-card">
             <div class="country-dossier-head">
               <div class="country-dossier-title">
                 <span class="stop-num">${c.order}</span>
-                <h3>${c.flag} <a href="${c.page_url}">${c.name}</a></h3>
+                <h3><a href="${c.page_url}">${escapeHtml(c.name)}</a></h3>
                 <span class="days-pill">${c.days} dagen</span>
               </div>
               ${c.has_map ? `<img class="dossier-sil" src="/static/maps/${c.code.toLowerCase()}.svg" alt="" width="56" height="40" loading="lazy">` : ""}
             </div>
             <div class="mini-facts-grid">
-              <div><span>Stopcontact</span><strong>${c.plugs_label} (${c.voltage}) · ${plugBadge}</strong></div>
+              <div><span>Stopcontact</span><strong>${c.plugs_label} (${c.voltage}), ${plugBadge}</strong></div>
               <div><span>Kraanwater</span><strong>${waterLabel}</strong></div>
-              <div><span>Valuta</span><strong>${c.currency_code} · ${c.currency_name}</strong></div>
+              <div><span>Valuta</span><strong>${c.currency_code} (${escapeHtml(c.currency_name)})</strong></div>
               <div><span>Beste reistijd</span><strong>${c.best_months_label}</strong></div>
             </div>
-            <p class="dossier-visa"><strong>Visum &amp; paspoort:</strong> ${escapeHtml(c.visa)}</p>
+            <p class="dossier-visa"><strong>Visum en paspoort:</strong> ${escapeHtml(c.visa)}</p>
             <ul class="tips-list">
               ${c.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
             </ul>
             <div class="dossier-card-foot">
-              <a href="${c.page_url}">Volledige pagina ${c.name} →</a>
-              <a href="${c.esim_url}" target="_blank" rel="noopener">eSIMs voor ${c.name} ↗</a>
+              <a href="${c.page_url}">Volledige pagina ${escapeHtml(c.name)}</a>
+              <a href="${c.esim_url}" target="_blank" rel="noopener">eSIMs voor ${escapeHtml(c.name)}</a>
             </div>
           </article>`;
       })
@@ -1047,8 +1031,8 @@
                 (b) => `
               <div class="bundle-card">
                 <div>
-                  <strong>${escapeHtml(b.provider_name)} · ${escapeHtml(b.bundle_name)}</strong>
-                  <span>Dekt ${escapeHtml(b.covered_names.join(", "))} (${b.bundle_total_countries} landen totaal) · ${escapeHtml(b.data_label)} · ${escapeHtml(b.days_label)}</span>
+                  <strong>${escapeHtml(b.provider_name)} — ${escapeHtml(b.bundle_name)}</strong>
+                  <span>Dekt ${escapeHtml(b.covered_names.join(", "))} (${b.bundle_total_countries} landen totaal), ${escapeHtml(b.data_label)}, ${escapeHtml(b.days_label)}</span>
                 </div>
                 <a class="esim-price-pill" href="${b.url}" target="_blank" rel="noopener">${b.price_label}</a>
               </div>`
@@ -1062,7 +1046,7 @@
     for (const c of data.eu_stops || []) {
       cards.push(`
         <div class="card-surface">
-          <h3>${c.flag} ${escapeHtml(c.name)} <span class="days-pill">${c.days}d</span></h3>
+          <h3>${escapeHtml(c.name)} <span class="days-pill">${c.days}d</span></h3>
           <div class="esim-eu-box">
             <strong>Geen eSIM nodig — EU-roaming actief</strong>
             <p>Met je Nederlandse bundel internet je hier zonder extra kosten. Check bij lange reizen alleen de fair-use limiet van je provider.</p>
@@ -1079,10 +1063,10 @@
                 (p) => `
               <li>
                 <div>
-                  <strong>${escapeHtml(p.provider_name)}${p.has_5g ? " · 5G" : ""}</strong>
-                  <span>${escapeHtml(p.data_label)} · ${escapeHtml(p.days_label)}${p.per_unit_label ? ` (${p.per_unit_label})` : ""}</span>
+                  <strong>${escapeHtml(p.provider_name)}${p.has_5g ? " (5G)" : ""}</strong>
+                  <span>${escapeHtml(p.data_label)}, ${escapeHtml(p.days_label)}${p.per_unit_label ? ` (${p.per_unit_label})` : ""}</span>
                   ${p.data_note ? `<small class="plan-note">${escapeHtml(p.data_note)}</small>` : ""}
-                  <small class="plan-note">${escapeHtml(p.vat_label)}${p.networks?.length ? ` · ${escapeHtml(p.networks.join(", "))}` : ""}</small>
+                  <small class="plan-note">${escapeHtml(p.vat_label)}${p.networks?.length ? `, ${escapeHtml(p.networks.join(", "))}` : ""}</small>
                 </div>
                 <a class="esim-price-pill" href="${p.url}" target="_blank" rel="noopener">${p.price_label}</a>
               </li>`
@@ -1093,15 +1077,15 @@
 
       cards.push(`
         <div class="card-surface">
-          <h3>${c.flag} ${escapeHtml(c.name)} <span class="days-pill">${c.days}d · advies ${escapeHtml(c.recommended_label)}</span></h3>
+          <h3>${escapeHtml(c.name)} <span class="days-pill">${c.days}d, advies ${escapeHtml(c.recommended_label)}</span></h3>
           ${plansHtml}
-          <a class="btn-outline btn-sm btn-full" href="${c.compare_url}" target="_blank" rel="noopener">Alle ${c.plan_count ? c.plan_count + " " : ""}eSIMs voor ${escapeHtml(c.name)} vergelijken ↗</a>
+          <a class="btn-outline btn-sm btn-full" href="${c.compare_url}" target="_blank" rel="noopener">Alle ${c.plan_count ? c.plan_count + " " : ""}eSIMs voor ${escapeHtml(c.name)} vergelijken</a>
         </div>`);
     }
 
     parts.push(`<div class="esim-stops-grid">${cards.join("")}</div>`);
     if (data.updated_at) {
-      parts.push(`<p class="micro-note">Live prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a> · laatst bijgewerkt op ${data.updated_at.slice(0, 10)}</p>`);
+      parts.push(`<p class="micro-note">Live prijzen via <a href="https://esimreisvergelijker.nl" target="_blank" rel="noopener">esimreisvergelijker.nl</a>, laatst bijgewerkt op ${data.updated_at.slice(0, 10)}</p>`);
     }
     esimContainer.innerHTML = parts.join("");
   }

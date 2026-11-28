@@ -5,11 +5,10 @@
     <nav class="breadcrumb no-print" aria-label="Kruimelpad">
       <a href="/">Home</a> <span>/</span> <span>Paklijst op stijl</span> <span>/</span> <span>{{ style.name }}</span>
     </nav>
-    <p class="eyebrow">Paklijst per reisstijl</p>
     <h1>Paklijst {{ style.name | lower }}</h1>
     <p class="hero-lead">{{ style.intro }}</p>
     <div class="hero-cta-row no-print">
-      <a class="btn-primary" href="{{ builder_url }}#kaart">Pas aan op jouw landen op de kaart</a>
+      <a class="btn-primary" href="{{ builder_url }}#kaart">Pas aan op jouw landen</a>
       <button type="button" class="btn-outline" onclick="window.print()">Print / PDF checklist</button>
     </div>
   </div>
@@ -63,7 +62,7 @@
       <a class="style-card" href="/paklijst/stijl/{{ st.slug }}">
         <h3>{{ st.name }}</h3>
         <p>{{ st.intro }}</p>
-        <span class="route-card-cta">Bekijk paklijst →</span>
+        <span class="route-card-cta">Bekijk paklijst</span>
       </a>
       {% endfor %}
     </div>

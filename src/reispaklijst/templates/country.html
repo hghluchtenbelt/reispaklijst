@@ -7,12 +7,12 @@
     </nav>
     <div class="country-hero-grid">
       <div>
-        <p class="eyebrow">{{ country.region_name }} · {% if country.eu_roaming %}EU-roaming inbegrepen{% else %}Buiten EU-roaming{% endif %}</p>
-        <h1><span class="hero-flag">{{ country.flag }}</span> Paklijst {{ country.name }}</h1>
+        <p class="section-kicker">{{ country.region_name }}, {% if country.eu_roaming %}EU-roaming inbegrepen{% else %}buiten EU-roaming{% endif %}</p>
+        <h1>Paklijst {{ country.name }}</h1>
         <p class="hero-lead">Alles wat je nodig hebt voor een reis naar {{ country.name }}: een slimme afvinkbare paklijst, stekker- en visumcheck, lokale tips en actueel eSIM-advies.</p>
         <div class="hero-cta-row no-print">
-          <a class="btn-primary" href="/?route={{ country.code }}:{{ default_days }}#kaart">Open in interactieve routebouwer</a>
-          <a class="btn-outline" href="#paklijst">Direct naar paklijst ↓</a>
+          <a class="btn-primary" href="/?route={{ country.code }}:{{ default_days }}#kaart">Open in routebouwer</a>
+          <a class="btn-outline" href="#paklijst">Direct naar paklijst</a>
         </div>
       </div>
       {% if country.has_map %}
@@ -22,7 +22,6 @@
       {% endif %}
     </div>
 
-    <!-- AT-A-GLANCE FACTS STRIP -->
     <div class="facts-strip">
       <div class="fact-box">
         <span class="fact-kicker">Stopcontact</span>
@@ -35,7 +34,7 @@
         <span class="fact-kicker">Mobiel internet</span>
         <strong>{% if country.eu_roaming %}EU-roaming{% else %}eSIM aanbevolen{% endif %}</strong>
         <span class="fact-sub {% if country.eu_roaming %}is-good{% else %}is-warn{% endif %}">
-          {% if country.eu_roaming %}Eigen NL-bundel werkt{% else %}Buiten EU — voorkom hoge kosten{% endif %}
+          {% if country.eu_roaming %}Eigen NL-bundel werkt{% else %}Buiten EU, voorkom hoge kosten{% endif %}
         </span>
       </div>
       <div class="fact-box">
@@ -62,7 +61,6 @@
   </div>
 </section>
 
-<!-- PRACTICAL TIPS & VISA -->
 <section class="content-band">
   <div class="container two-col-layout">
     <div class="card-surface">
@@ -73,18 +71,16 @@
         {% endfor %}
       </ul>
       <div class="sub-callout">
-        <strong>Paspoort &amp; visum (NL):</strong> {{ profile.visa }}
+        <strong>Paspoort en visum (NL):</strong> {{ profile.visa }}
       </div>
       <div class="sub-callout">
-        <strong>Betalen &amp; contant geld:</strong> {{ profile.cash_tip }}
+        <strong>Betalen en contant geld:</strong> {{ profile.cash_tip }}
       </div>
     </div>
 
-    <!-- LIVE ESIM BOX -->
     <div class="card-surface esim-card-side">
       <div class="esim-side-head">
-        <p class="eyebrow">eSIM-advies {{ country.name }}</p>
-        <h2>Internet op reis</h2>
+        <h2>Internet en eSIM in {{ country.name }}</h2>
       </div>
       {% if country.eu_roaming %}
       <div class="esim-eu-box">
@@ -100,7 +96,7 @@
         <li>
           <div>
             <strong>{{ p.provider_name }}</strong>
-            <span>{{ p.data_label }} · {{ p.days_label }}{% if p.has_5g %} · 5G{% endif %}</span>
+            <span>{{ p.data_label }}, {{ p.days_label }}{% if p.has_5g %}, 5G{% endif %}</span>
             {% if p.data_note %}<small class="plan-note">{{ p.data_note }}</small>{% endif %}
           </div>
           <a class="esim-price-pill" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.price_label }}</a>
@@ -108,27 +104,26 @@
         {% endfor %}
       </ul>
       {% if esim_advice.updated_at %}
-      <p class="micro-note">Prijzen via <a href="{{ stop_esim.compare_url }}" target="_blank" rel="noopener">esimreisvergelijker.nl</a> · bijgewerkt {{ esim_advice.updated_at[:10] }}</p>
+      <p class="micro-note">Prijzen via <a href="{{ stop_esim.compare_url }}" target="_blank" rel="noopener">esimreisvergelijker.nl</a>, bijgewerkt {{ esim_advice.updated_at[:10] }}</p>
       {% endif %}
       {% else %}
       <p class="muted">Vergelijk actuele eSIM-bundels en dekking voor {{ country.name }} direct op esimreisvergelijker.nl.</p>
       {% endif %}
-      <a class="btn-outline btn-full" href="https://esimreisvergelijker.nl/esim/{{ country.slug }}" target="_blank" rel="noopener">Alle eSIMs voor {{ country.name }} vergelijken →</a>
+      <a class="btn-outline btn-full" href="https://esimreisvergelijker.nl/esim/{{ country.slug }}" target="_blank" rel="noopener">Alle eSIMs voor {{ country.name }} vergelijken</a>
       {% endif %}
     </div>
   </div>
 </section>
 
-<!-- INTERACTIVE CHECKLIST FOR THIS COUNTRY -->
 <section class="content-band" id="paklijst" data-static-checklist="country-{{ country.code }}">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Direct afvinkbaar · wordt bewaard in je browser</p>
         <h2>Paklijst voor {{ country.name }} ({{ default_days }} dagen)</h2>
+        <p class="muted">Vink direct af — je keuzes worden lokaal bewaard in je browser.</p>
       </div>
       <div class="pack-actions no-print">
-        <a class="btn-outline btn-sm" href="/?route={{ country.code }}:{{ default_days }}#kaart">Pas dagen / stijl / route aan</a>
+        <a class="btn-outline btn-sm" href="/?route={{ country.code }}:{{ default_days }}#kaart">Pas dagen of route aan</a>
         <button type="button" class="btn-primary btn-sm" onclick="window.print()">Print / PDF</button>
       </div>
     </div>
@@ -157,10 +152,8 @@
   </div>
 </section>
 
-<!-- PRE-DEPARTURE TIMELINE -->
 <section class="content-band discovery-tinted">
   <div class="container">
-    <p class="eyebrow">Vertrekchecklist</p>
     <h2>Wat regel je vóór vertrek naar {{ country.name }}?</h2>
     <div class="timeline-grid">
       {% for phase in dossier.timeline %}
@@ -177,11 +170,9 @@
   </div>
 </section>
 
-<!-- FAQ -->
 <section class="content-band">
   <div class="container narrow-container">
-    <p class="eyebrow">Veelgestelde vragen</p>
-    <h2>Praktische vragen over {{ country.name }}</h2>
+    <h2>Veelgestelde vragen over {{ country.name }}</h2>
     <div class="faq-list">
       {% for q, a in faqs %}
       <details class="faq-item" {% if loop.first %}open{% endif %}>
@@ -193,28 +184,24 @@
   </div>
 </section>
 
-<!-- NEARBY COUNTRIES FOR MULTI-COUNTRY TRIP -->
 {% if nearby %}
 <section class="discovery-section discovery-tinted no-print">
   <div class="container">
     <div class="section-head">
-      <div>
-        <p class="eyebrow">Combineer je reis</p>
-        <h2>Landen in de buurt van {{ country.name }}</h2>
-      </div>
-      <a href="/?route={{ country.code }}:{{ default_days }}#kaart" class="text-link">Bouw een meerlanden-route →</a>
+      <h2>Landen in de buurt van {{ country.name }}</h2>
+      <a href="/?route={{ country.code }}:{{ default_days }}#kaart" class="text-link">Meerlanden-route maken</a>
     </div>
     <div class="country-tiles country-tiles-sm">
       {% for nb in nearby %}
       <a class="country-tile" href="/paklijst/{{ nb.slug }}">
         <div class="tile-top">
-          <span class="tile-flag">{{ nb.flag }}</span>
+          <span class="iso-badge">{{ nb.code }}</span>
           {% if nb.has_map %}
           <img class="tile-sil" src="/static/maps/{{ nb.code | lower }}.svg" alt="" width="40" height="28" loading="lazy">
           {% endif %}
         </div>
         <strong class="tile-name">{{ nb.name }}</strong>
-        <span class="tile-meta">Bekijk paklijst →</span>
+        <span class="tile-meta">Bekijk paklijst</span>
       </a>
       {% endfor %}
     </div>
